@@ -1,0 +1,1 @@
+Trapèze API hors ligne, paires minimales et shadowing en boucle AB sans pub.

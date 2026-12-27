@@ -1,0 +1,1 @@
+Erste Version von FormantDeck (v1.0.0). Interaktiver IPA-Akustikatlas, Minimalpaar-Gehörtraining und AB-Loop-Shadowing-Studio.

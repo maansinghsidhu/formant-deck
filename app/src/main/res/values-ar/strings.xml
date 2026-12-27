@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">استوديو الأبجدية الصوتية الدولية (IPA) والتظليل الصوتي التحريري</string>
+
+    <string name="deck_mode_atlas">الأطلس</string>
+    <string name="deck_mode_ear_drill">تدريب الأذن</string>
+    <string name="deck_mode_shadowing">التظليل</string>
+
+    <string name="atlas_vowels_tab">شبه منحرف الحركات</string>
+    <string name="atlas_consonants_tab">جدول الحوامت</string>
+    <string name="action_play_tone">تشغيل الشكل الصوتي</string>
+    <string name="action_play_consonant">تشغيل الصامت</string>
+    <string name="action_shadow_this">تظليل الصوت</string>
+
+    <string name="drill_prompt_title">استمع واختر الفونيم المطابق</string>
+    <string name="action_play_target">تشغيل الصوت المستهدف</string>
+    <string name="action_next_pair">الزوج الأدنى التالي</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="action_add_pair">إضافة زوج</string>
+    <string name="confusion_matrix_title">تحليل الارتباك الصوتي</string>
+    <string name="confusion_matrix_locked_note">قم بإلغاء قفل Pro لعرض تحليل الارتباك متعدد اللغات وتصدير Anki/PDF.</string>
+    <string name="pro_unlock_cta">فتح Pro</string>
+
+    <string name="action_play_ab_loop">تشغيل تكرار AB</string>
+    <string name="action_stop_loop">إيقاف التكرار</string>
+    <string name="action_record_take">تسجيل محاولة</string>
+    <string name="action_recording">جاري التسجيل…</string>
+    <string name="action_play_ref">تشغيل المرجع</string>
+    <string name="action_ai_coach">مدرب الذكاء الاصطناعي</string>
+    <string name="export_studio_title">استوديو التصدير</string>
+    <string name="saved_takes_title">محاولات التظليل المحفوظة</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro نشط</string>
+    <string name="pro_subtitle">تدريب النطق المتعدد الوسائط باستخدام Gemini 2.5 Flash، وتصدير Anki &amp; PDF، وتحليل الارتباك، والمزامنة السحابية.</string>
+    <string name="pro_pending_notice">عملية الشراء في انتظار تأكيد Google Play. سيتم إلغاء قفل Pro بمجرد اكتمال الدفع.</string>
+    <string name="action_subscribe">اختيار</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="cloud_sync_title">مزامنة سحابية اختيارية</string>
+    <string name="cloud_sync_optional_desc" formatted="false">غير متصل بالإنترنت بنسبة 100% افتراضياً. سجل الدخول باستخدام Google فقط إذا كنت تريد نسخة احتياطية متعددة الأجهزة على Firestore.</string>
+    <string name="action_google_signin">تسجيل الدخول بواسطة Google</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="action_sync_now">مزامنة الآن</string>
+    <string name="debug_pro_preview_title">تصحيح / اختبار معاينة Pro</string>
+    <string name="debug_pro_preview_desc">تبديل مستوى Pro محلياً للاختبار بدون فواتير Google Play.</string>
+
+    <string name="settings_title">إعدادات الاستوديو</string>
+    <string name="settings_theme_label">المظهر</string>
+    <string name="settings_dynamic_color">لون Material You الديناميكي</string>
+    <string name="settings_dynamic_color_desc">استخدام لوحة خلفية الشاشة بدلاً من العاجي والترابي التحريري.</string>
+    <string name="action_manage_pro_sync">إدارة خطة Pro والمزامنة</string>
+    <string name="settings_import_anki_title">استيراد مجموعة Anki JSON</string>
+    <string name="action_import_deck">استيراد المجموعة</string>
+    <string name="action_privacy_policy">سياسة الخصوصية</string>
+    <string name="action_close">إغلاق</string>
+
+    <string name="tile_shadowing_label">مجموعة التظليل</string>
+    <string name="tile_shadowing_subtitle">مسجل IPA بنقرة واحدة</string>
+    <string name="shortcut_atlas_short">أطلس IPA</string>
+    <string name="shortcut_atlas_long">فتح شبه منحرف الحركات IPA</string>
+    <string name="shortcut_shadow_short">مجموعة التظليل</string>
+    <string name="shortcut_shadow_long">فتح مسجل تظليل النطق</string>
+</resources>

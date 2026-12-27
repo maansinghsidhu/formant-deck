@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">Studio editoriale IPA e shadowing acustico</string>
+
+    <string name="deck_mode_atlas">Atlante</string>
+    <string name="deck_mode_ear_drill">Esercizio auricolare</string>
+    <string name="deck_mode_shadowing">Shadowing</string>
+
+    <string name="atlas_vowels_tab">Trapezio vocalico</string>
+    <string name="atlas_consonants_tab">Tabella consonanti</string>
+    <string name="action_play_tone">Riproduci formante</string>
+    <string name="action_play_consonant">Riproduci consonante</string>
+    <string name="action_shadow_this">Fai shadowing</string>
+
+    <string name="drill_prompt_title">Ascolta e scegli il fonema corrispondente</string>
+    <string name="action_play_target">Riproduci suono target</string>
+    <string name="action_next_pair">Coppia minima successiva</string>
+    <string name="action_export_csv">Esporta CSV</string>
+    <string name="action_add_pair">Aggiungi coppia</string>
+    <string name="confusion_matrix_title">Analisi di confusione acustica</string>
+    <string name="confusion_matrix_locked_note">Sblocca Pro per visualizzare l\'analisi della confusione ed esportazioni Anki/PDF.</string>
+    <string name="pro_unlock_cta">Sblocca Pro</string>
+
+    <string name="action_play_ab_loop">Riproduci loop AB</string>
+    <string name="action_stop_loop">Ferma loop</string>
+    <string name="action_record_take">Registra take</string>
+    <string name="action_recording">Registrazione…</string>
+    <string name="action_play_ref">Riproduci rif</string>
+    <string name="action_ai_coach">Coach IA</string>
+    <string name="export_studio_title">Studio di esportazione</string>
+    <string name="saved_takes_title">Take di shadowing salvate</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro attivo</string>
+    <string name="pro_subtitle">Allenamento articolatorio multimodale con Gemini 2.5 Flash, esportazioni Anki e PDF, analisi della confusione e sync cloud.</string>
+    <string name="pro_pending_notice">Acquisto in attesa di conferma Google Play. Pro si sblocca al completamento del pagamento.</string>
+    <string name="action_subscribe">Scegli</string>
+    <string name="action_restore_purchases">Ripristina acquisti</string>
+    <string name="cloud_sync_title">Sincronizzazione cloud opzionale</string>
+    <string name="cloud_sync_optional_desc" formatted="false">100% offline per impostazione predefinita. Accedi con Google solo se desideri il backup multi-dispositivo su Firestore.</string>
+    <string name="action_google_signin">Accedi con Google</string>
+    <string name="action_sign_out">Esci</string>
+    <string name="action_sync_now">Sincronizza ora</string>
+    <string name="debug_pro_preview_title">Debug / Test anteprima Pro</string>
+    <string name="debug_pro_preview_desc">Attiva il livello Pro localmente per test offline senza fatturazione Google Play.</string>
+
+    <string name="settings_title">Impostazioni studio</string>
+    <string name="settings_theme_label">Aspetto</string>
+    <string name="settings_dynamic_color">Colore dinamico Material You</string>
+    <string name="settings_dynamic_color_desc">Usa la palette dello sfondo invece di Avorio e Terracotta Editoriale.</string>
+    <string name="action_manage_pro_sync">Gestisci piano Pro e sync cloud</string>
+    <string name="settings_import_anki_title">Importa mazzo JSON Anki</string>
+    <string name="action_import_deck">Importa mazzo</string>
+    <string name="action_privacy_policy">Informativa sulla privacy</string>
+    <string name="action_close">Chiudi</string>
+
+    <string name="tile_shadowing_label">Mazzo Shadow</string>
+    <string name="tile_shadowing_subtitle">Registratore IPA 1-tap</string>
+    <string name="shortcut_atlas_short">Atlante IPA</string>
+    <string name="shortcut_atlas_long">Apri trapezio vocalico IPA</string>
+    <string name="shortcut_shadow_short">Mazzo Shadow</string>
+    <string name="shortcut_shadow_long">Apri registratore di pronuncia</string>
+</resources>

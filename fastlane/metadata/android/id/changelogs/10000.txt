@@ -1,0 +1,1 @@
+Rilis awal FormantDeck (v1.0.0). Atlas akustik IPA interaktif, latihan telinga pasangan minimal, dan studio shadowing loop AB.

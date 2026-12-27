@@ -1,0 +1,1 @@
+FormantDeck ilk sürümü (v1.0.0). İnteraktif IPA akustik atlası, minimal çift kulağı eğitimi ve AB döngü gölgeleme stüdyosu.

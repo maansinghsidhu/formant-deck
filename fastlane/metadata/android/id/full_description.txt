@@ -1,0 +1,5 @@
+FormantDeck adalah studio editorial trapesium vokal IPA dan shadowing akustik yang dirancang untuk mahasiswa fonetik, pembelajar bahasa, dan profesional suara.
+
+Jelajahi trapesium vokal 2D F1/F2 IPA interaktif dengan sintesis fonem tak terkompresi. Latih telinga Anda dengan latihan diskriminasi pasangan minimal lintas kontras bahasa Inggris, Roman, dan Slavia, lengkap dengan analisis matriks kebingungan. Rekam suara Anda menggunakan pemutar shadowing loop AB jalur ganda dengan bentuk gelombang referensi.
+
+Fitur Pro mencakup pelatihan artikulasi multimodal Gemini 2.5 Flash, ekspor flashcard Anki & PDF, serta sinkronisasi cloud Firebase Firestore opsional. Dibangun 100% offline-first, bebas iklan, tanpa login wajib.

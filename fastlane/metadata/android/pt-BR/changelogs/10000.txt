@@ -1,0 +1,1 @@
+Lançamento inicial do FormantDeck (v1.0.0). Atlas acústico IPA interativo, treino de pares mínimos e estúdio de shadowing AB.

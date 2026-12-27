@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">संपादकीय आईपीए और ध्वन्यात्मक शैडोइंग स्टूडियो</string>
+
+    <string name="deck_mode_atlas">एटलस</string>
+    <string name="deck_mode_ear_drill">कान का अभ्यास</string>
+    <string name="deck_mode_shadowing">शैडोइंग</string>
+
+    <string name="atlas_vowels_tab">स्वर ट्रेपेज़ॉइड</string>
+    <string name="atlas_consonants_tab">व्यंजन चार्ट</string>
+    <string name="action_play_tone">फॉर्मेंट चलाएं</string>
+    <string name="action_play_consonant">व्यंजन चलाएं</string>
+    <string name="action_shadow_this">ध्वनि शैडो करें</string>
+
+    <string name="drill_prompt_title"> सुनें और मिलान करने वाला स्वनिम चुनें</string>
+    <string name="action_play_target">लक्ष्य ध्वनि चलाएं</string>
+    <string name="action_next_pair">अगली न्यूनतम जोड़ी</string>
+    <string name="action_export_csv">CSV निर्यात करें</string>
+    <string name="action_add_pair">जोड़ी जोड़ें</string>
+    <string name="confusion_matrix_title">ध्वन्यात्मक भ्रम विश्लेषण</string>
+    <string name="confusion_matrix_locked_note">बहु-भाषी भ्रम विवरण और Anki/PDF निर्यात देखने के लिए Pro अनलॉक करें।</string>
+    <string name="pro_unlock_cta">Pro अनलॉक करें</string>
+
+    <string name="action_play_ab_loop">AB लूप चलाएं</string>
+    <string name="action_stop_loop">लूप रोकें</string>
+    <string name="action_record_take">टेक रिकॉर्ड करें</string>
+    <string name="action_recording">रिकॉर्डिंग हो रही है…</string>
+    <string name="action_play_ref">संदर्भ चलाएं</string>
+    <string name="action_ai_coach">एआई कोच</string>
+    <string name="export_studio_title">निर्यात स्टूडियो</string>
+    <string name="saved_takes_title">सहेजे गए शैडोइंग टेक्स</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro सक्रिय</string>
+    <string name="pro_subtitle">Gemini 2.5 Flash मल्टीमॉडल उच्चारण कोचिंग, Anki और PDF निर्यात, भ्रम विश्लेषण और क्लाउड सिंक।</string>
+    <string name="pro_pending_notice">खरीद Google Play पुष्टि की प्रतीक्षा कर रही है। भुगतान पूरा होने पर Pro अनलॉक हो जाएगा।</string>
+    <string name="action_subscribe">चुनें</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="cloud_sync_title">वैकल्पिक क्लाउड सिंक</string>
+    <string name="cloud_sync_optional_desc" formatted="false">डिफ़ॉल्ट रूप से 100% ऑफ़लाइन। मल्टी-डिवाइस Firestore बैकअप के लिए ही Google से साइन इन करें।</string>
+    <string name="action_google_signin">Google से साइन इन करें</string>
+    <string name="action_sign_out">साइन आउट करें</string>
+    <string name="action_sync_now">अभी सिंक करें</string>
+    <string name="debug_pro_preview_title">प्रो पूर्वावलोकन डिबग / परीक्षण</string>
+    <string name="debug_pro_preview_desc">Google Play बिलिंग के बिना ऑफ़लाइन परीक्षण के लिए प्रो स्तर स्थानीय रूप से टॉगल करें।</string>
+
+    <string name="settings_title">स्टूडियो सेटिंग्स</string>
+    <string name="settings_theme_label">दिखावट</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_dynamic_color_desc">हाथी दांत और टेराकोटा के बजाय वॉलपेपर पैलेट का उपयोग करें।</string>
+    <string name="action_manage_pro_sync">प्रो प्लान और सिंक प्रबंधित करें</string>
+    <string name="settings_import_anki_title">Anki JSON डेक आयात करें</string>
+    <string name="action_import_deck">डेक आयात करें</string>
+    <string name="action_privacy_policy">गोपनीयता नीति</string>
+    <string name="action_close">बंद करें</string>
+
+    <string name="tile_shadowing_label">शैडो डेक</string>
+    <string name="tile_shadowing_subtitle">1-टैप आईपीए रिकॉर्डर</string>
+    <string name="shortcut_atlas_short">आईपीए एटलस</string>
+    <string name="shortcut_atlas_long">आईपीए स्वर ट्रेपेज़ॉइड खोलें</string>
+    <string name="shortcut_shadow_short">शैडो डेक</string>
+    <string name="shortcut_shadow_long">उच्चारण शैडोइंग रिकॉर्डर खोलें</string>
+</resources>

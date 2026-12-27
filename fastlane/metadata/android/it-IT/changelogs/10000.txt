@@ -1,0 +1,1 @@
+Rilascio iniziale di FormantDeck (v1.0.0). Atlante acustico IPA interattivo, allenamento coppie minime e studio shadowing AB.

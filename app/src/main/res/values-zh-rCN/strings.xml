@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">编辑版 IPA 与声学跟读训练室</string>
+
+    <string name="deck_mode_atlas">图谱</string>
+    <string name="deck_mode_ear_drill">听力训练</string>
+    <string name="deck_mode_shadowing">跟读</string>
+
+    <string name="atlas_vowels_tab">元音梯形图</string>
+    <string name="atlas_consonants_tab">辅音表</string>
+    <string name="action_play_tone">播放共振峰</string>
+    <string name="action_play_consonant">播放辅音</string>
+    <string name="action_shadow_this">跟读声音</string>
+
+    <string name="drill_prompt_title">聆听并选择对应的音标</string>
+    <string name="action_play_target">播放目标声音</string>
+    <string name="action_next_pair">下一个最小对立体</string>
+    <string name="action_export_csv">导出 CSV</string>
+    <string name="action_add_pair">添加对立对</string>
+    <string name="confusion_matrix_title">声学混淆分析</string>
+    <string name="confusion_matrix_locked_note">解锁 Pro 以查看多语言混淆分析及 Anki/PDF 导出。</string>
+    <string name="pro_unlock_cta">解锁 Pro</string>
+
+    <string name="action_play_ab_loop">播放 AB 循环</string>
+    <string name="action_stop_loop">停止循环</string>
+    <string name="action_record_take">录制一条</string>
+    <string name="action_recording">录音中…</string>
+    <string name="action_play_ref">播放参考</string>
+    <string name="action_ai_coach">AI 教练</string>
+    <string name="export_studio_title">导出中心</string>
+    <string name="saved_takes_title">已保存的跟读音频</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro 已激活</string>
+    <string name="pro_subtitle">Gemini 2.5 Flash 多模态发音指导、Anki &amp; PDF 导出、混淆分析与多端云同步。</string>
+    <string name="pro_pending_notice">购买等待 Google Play 确认。付款完成后将自动解锁 Pro。</string>
+    <string name="action_subscribe">选择</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="cloud_sync_title">可选云同步</string>
+    <string name="cloud_sync_optional_desc" formatted="false">默认 100% 离线。仅当您需要多设备 Firestore 备份时才使用 Google 登录。</string>
+    <string name="action_google_signin">使用 Google 登录</string>
+    <string name="action_sign_out">退出登录</string>
+    <string name="action_sync_now">立即同步</string>
+    <string name="debug_pro_preview_title">调试 / 测试 Pro 预览</string>
+    <string name="debug_pro_preview_desc">在本地切换 Pro 级别以进行离线测试，无需 Google Play 计费。</string>
+
+    <string name="settings_title">工作室设置</string>
+    <string name="settings_theme_label">外观</string>
+    <string name="settings_dynamic_color">Material You 动态配色</string>
+    <string name="settings_dynamic_color_desc">使用壁纸色调替代编辑版象牙白与陶土色。</string>
+    <string name="action_manage_pro_sync">管理 Pro 订阅与云同步</string>
+    <string name="settings_import_anki_title">导入 Anki JSON 牌组</string>
+    <string name="action_import_deck">导入牌组</string>
+    <string name="action_privacy_policy">隐私政策</string>
+    <string name="action_close">关闭</string>
+
+    <string name="tile_shadowing_label">跟读牌组</string>
+    <string name="tile_shadowing_subtitle">一键 IPA 录音器</string>
+    <string name="shortcut_atlas_short">IPA 图谱</string>
+    <string name="shortcut_atlas_long">打开 IPA 元音梯形图</string>
+    <string name="shortcut_shadow_short">跟读牌组</string>
+    <string name="shortcut_shadow_long">打开语音跟读录音机</string>
+</resources>

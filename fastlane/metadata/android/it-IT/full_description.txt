@@ -1,0 +1,5 @@
+FormantDeck è un atlante editoriale di formanti vocalici IPA e uno studio di shadowing acustico progettato per studenti di fonetica, polyglot e professionisti della voce.
+
+Esplora il trapezio vocalico 2D F1/F2 IPA interattivo con sintesi fonemica non compressa. Allena il tuo orecchio con esercizi di discriminazione di coppie minime in contrasti inglesi, romanzi e slavi, completi di analisi della matrice di confusione. Registra la tua voce utilizzando il lettore di shadowing in loop AB a doppia traccia con forme d'onda di riferimento.
+
+Le funzioni Pro includono coaching articolatorio multimodale con Gemini 2.5 Flash, esportazioni di flashcard Anki e PDF, e sincronizzazione cloud opzionale tramite Firebase Firestore. Sviluppato al 100% offline, senza pubblicità né login obbligatori.

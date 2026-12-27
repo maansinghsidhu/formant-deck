@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bespoke IPA vowel trapezoid frame with acoustic resonance node & waveform bars -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C84B31"
+        android:strokeWidth="4.5"
+        android:strokeLineJoin="round"
+        android:pathData="M26,30 L82,30 L82,78 L50,78 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2D6A4F"
+        android:strokeWidth="2.5"
+        android:pathData="M34,46 L82,46 M42,62 L82,62" />
+    <path
+        android:fillColor="#C84B31"
+        android:pathData="M38,30m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:fillColor="#2D6A4F"
+        android:pathData="M62,62m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:fillColor="#1E1A16"
+        android:pathData="M60,39h3v14h-3zM66,35h3v22h-3zM72,41h3v10h-3z" />
+</vector>

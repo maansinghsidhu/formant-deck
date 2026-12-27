@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">エディトリアルIPA &amp; 音声シャドーイングスタジオ</string>
+
+    <string name="deck_mode_atlas">アトラス</string>
+    <string name="deck_mode_ear_drill">耳鳴りドリル</string>
+    <string name="deck_mode_shadowing">シャドーイング</string>
+
+    <string name="atlas_vowels_tab">母音台形図</string>
+    <string name="atlas_consonants_tab">子音チャート</string>
+    <string name="action_play_tone">フォルマントを再生</string>
+    <string name="action_play_consonant">子音を再生</string>
+    <string name="action_shadow_this">シャドーイングする</string>
+
+    <string name="drill_prompt_title">聞いて対応する音素を選択してください</string>
+    <string name="action_play_target">ターゲット音声を再生</string>
+    <string name="action_next_pair">次のミニマル・ペア</string>
+    <string name="action_export_csv">CSVエクスポート</string>
+    <string name="action_add_pair">ペアを追加</string>
+    <string name="confusion_matrix_title">音響混同分析</string>
+    <string name="confusion_matrix_locked_note">Proを解除して多言語混同分析とAnki/PDFエクスポートを表示します。</string>
+    <string name="pro_unlock_cta">Proにアップグレード</string>
+
+    <string name="action_play_ab_loop">ABループ再生</string>
+    <string name="action_stop_loop">ループ停止</string>
+    <string name="action_record_take">テイクを録音</string>
+    <string name="action_recording">録音中…</string>
+    <string name="action_play_ref">基準音再生</string>
+    <string name="action_ai_coach">AIコーチ</string>
+    <string name="export_studio_title">エクスポートスタジオ</string>
+    <string name="saved_takes_title">保存されたシャドーイングテイク</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro有効</string>
+    <string name="pro_subtitle">Gemini 2.5 Flashによるマルチモーダル発音指導、Anki &amp; PDFエクスポート、混同分析、クラウド同期。</string>
+    <string name="pro_pending_notice">Google Playの購入確認待ちです。決済完了後にProが有効になります。</string>
+    <string name="action_subscribe">選択</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="cloud_sync_title">オプションのクラウド同期</string>
+    <string name="cloud_sync_optional_desc" formatted="false">デフォルトで100%オフライン。複数端末でFirestoreバックアップを行う場合のみGoogleでサインインしてください。</string>
+    <string name="action_google_signin">Googleでサインイン</string>
+    <string name="action_sign_out">サインアウト</string>
+    <string name="action_sync_now">今すぐ同期</string>
+    <string name="debug_pro_preview_title">Proプレビューのデバッグ / テスト</string>
+    <string name="debug_pro_preview_desc">Google Play課金なしでオフラインテスト用にProプランをローカルで切り替えます。</string>
+
+    <string name="settings_title">スタジオ設定</string>
+    <string name="settings_theme_label">外観</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_desc">エディトリアルアイボリー＆テラコッタの代わりに壁紙のパレットを使用します。</string>
+    <string name="action_manage_pro_sync">Proプランとクラウド同期の管理</string>
+    <string name="settings_import_anki_title">Anki JSONデッキのインポート</string>
+    <string name="action_import_deck">デッキをインポート</string>
+    <string name="action_privacy_policy">プライバシーポリシー</string>
+    <string name="action_close">閉じる</string>
+
+    <string name="tile_shadowing_label">シャドーデッキ</string>
+    <string name="tile_shadowing_subtitle">1タップIPAレコーダー</string>
+    <string name="shortcut_atlas_short">IPAアトラス</string>
+    <string name="shortcut_atlas_long">IPA母音台形図を開く</string>
+    <string name="shortcut_shadow_short">シャドーデッキ</string>
+    <string name="shortcut_shadow_long">発音シャドーイングレコーダーを開く</string>
+</resources>
