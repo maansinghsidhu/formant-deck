@@ -1,19 +1,16 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FormantDeck</string>
     <string name="brand_name">FormantDeck</string>
     <string name="brand_subtitle">Estúdio editorial de IPA e sombras acústicas</string>
-
     <string name="deck_mode_atlas">Atlas</string>
     <string name="deck_mode_ear_drill">Treino de ouvido</string>
     <string name="deck_mode_shadowing">Sombra</string>
-
     <string name="atlas_vowels_tab">Trapezídio vocélico</string>
     <string name="atlas_consonants_tab">Tabela de consoantes</string>
     <string name="action_play_tone">Reproduzir formante</string>
     <string name="action_play_consonant">Reproduzir consoante</string>
     <string name="action_shadow_this">Sondar som</string>
-
     <string name="drill_prompt_title">Ouça e escolha o fonema correspondente</string>
     <string name="action_play_target">Reproduzir som alvo</string>
     <string name="action_next_pair">Próximo par mínimo</string>
@@ -22,7 +19,6 @@
     <string name="confusion_matrix_title">Análise de confusão acústica</string>
     <string name="confusion_matrix_locked_note">Desbloqueie o Pro para ver a análise multilíngue e exportações Anki/PDF.</string>
     <string name="pro_unlock_cta">Desbloquear Pro</string>
-
     <string name="action_play_ab_loop">Reproduzir loop AB</string>
     <string name="action_stop_loop">Parar loop</string>
     <string name="action_record_take">Gravar tomada</string>
@@ -31,7 +27,6 @@
     <string name="action_ai_coach">Treinador IA</string>
     <string name="export_studio_title">Estúdio de exportação</string>
     <string name="saved_takes_title">Tomadas de sombra salvas</string>
-
     <string name="pro_upgrade_title">FormantDeck Pro</string>
     <string name="pro_active_title">FormantDeck Pro ativo</string>
     <string name="pro_subtitle">Treinamento multimodal de articulação com Gemini 2.5 Flash, exportações Anki e PDF, análise de confusão e sincronização na nuvem.</string>
@@ -45,7 +40,6 @@
     <string name="action_sync_now">Sincronizar agora</string>
     <string name="debug_pro_preview_title">Depurar / Testar visualização Pro</string>
     <string name="debug_pro_preview_desc">Alternar nível Pro localmente para testes offline sem faturamento do Google Play.</string>
-
     <string name="settings_title">Configurações do estúdio</string>
     <string name="settings_theme_label">Aparência</string>
     <string name="settings_dynamic_color">Cor dinâmica Material You</string>
@@ -55,11 +49,38 @@
     <string name="action_import_deck">Importar baralho</string>
     <string name="action_privacy_policy">Política de privacidade</string>
     <string name="action_close">Fechar</string>
-
     <string name="tile_shadowing_label">Baralho sombra</string>
     <string name="tile_shadowing_subtitle">Gravador IPA 1 toque</string>
     <string name="shortcut_atlas_short">Atlas IPA</string>
     <string name="shortcut_atlas_long">Abrir trapezídio vocélico IPA</string>
     <string name="shortcut_shadow_short">Baralho sombra</string>
     <string name="shortcut_shadow_long">Abrir gravador de pronúncia</string>
-<string name="pro_pill_active">PRO</string><string name="pro_pill_upgrade">Virar Pro</string><string name="custom_formant_probe">Sonda de formante personalizada (~/%1/)</string><string name="consonant_voiced">Vozada</string><string name="consonant_voiceless">Surda</string><string name="consonant_center_bw">Energia central %1 Hz  •  Largura de banda %2 Hz</string><string name="action_hear_ipa">Ouvir %1</string><string name="drill_feedback_correct">Correto: %1 (%2)</string><string name="drill_feedback_target">O alvo era %1 (%2)</string><string name="label_language_family">Família linguística</string><string name="label_contrast">Rótulo de contraste</string><string name="label_word_a">Palavra A</string><string name="label_ipa_a">IPA A (ex. /iː/)</string><string name="label_word_b">Palavra B</string><string name="label_ipa_b">IPA B (ex. /ɪ/)</string><string name="action_save">Salvar</string><string name="action_cancel">Cancelar</string><string name="badge_best_value">MELHOR VALOR</string><string name="cloud_signed_in_as">Conectado como %1</string><string name="label_paste_anki_json">Colar JSON do Anki FormantDeck</string><string name="ab_loop_range">Loop AB %1–%2</string><string name="playback_speed_fmt">Velocidade %1×</string><string name="coach_gemini_title">Treinador Gemini 2.5 Flash</string><string name="coach_offline_title">Treinador acústico offline</string><string name="action_delete_take">Excluir tomada</string><string name="taken_formants_est">F1 est. %1 Hz / F2 est. %2 Hz</string><string name="a11y_loop_start">Ponto A de início do loop</string><string name="a11y_loop_end">Ponto B de fim do loop</string></resources>
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">Virar Pro</string>
+    <string name="custom_formant_probe">Sonda de formante personalizada (~/%1$s/)</string>
+    <string name="consonant_voiced">Vozada</string>
+    <string name="consonant_voiceless">Surda</string>
+    <string name="consonant_center_bw">Energia central %1$d Hz  •  Largura de banda %2$d Hz</string>
+    <string name="action_hear_ipa">Ouvir %1$s</string>
+    <string name="drill_feedback_correct">Correto: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">O alvo era %1$s (%2$s)</string>
+    <string name="label_language_family">Família linguística</string>
+    <string name="label_contrast">Rótulo de contraste</string>
+    <string name="label_word_a">Palavra A</string>
+    <string name="label_ipa_a">IPA A (ex. /iː/)</string>
+    <string name="label_word_b">Palavra B</string>
+    <string name="label_ipa_b">IPA B (ex. /ɪ/)</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="badge_best_value">MELHOR VALOR</string>
+    <string name="cloud_signed_in_as">Conectado como %1$s</string>
+    <string name="label_paste_anki_json">Colar JSON do Anki FormantDeck</string>
+    <string name="ab_loop_range">Loop AB %1$s–%2$s</string>
+    <string name="playback_speed_fmt">Velocidade %1$s×</string>
+    <string name="coach_gemini_title">Treinador Gemini 2.5 Flash</string>
+    <string name="coach_offline_title">Treinador acústico offline</string>
+    <string name="action_delete_take">Excluir tomada</string>
+    <string name="taken_formants_est">F1 est. %1$d Hz / F2 est. %2$d Hz</string>
+    <string name="a11y_loop_start">Ponto A de início do loop</string>
+    <string name="a11y_loop_end">Ponto B de fim do loop</string>
+</resources>

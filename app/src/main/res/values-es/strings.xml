@@ -1,19 +1,16 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FormantDeck</string>
     <string name="brand_name">FormantDeck</string>
     <string name="brand_subtitle">Estudio editorial de IPA y sombras acústicas</string>
-
     <string name="deck_mode_atlas">Atlas</string>
     <string name="deck_mode_ear_drill">Práctica de oído</string>
     <string name="deck_mode_shadowing">Sombra</string>
-
     <string name="atlas_vowels_tab">Trapezoide vocálico</string>
     <string name="atlas_consonants_tab">Tabla de consonantes</string>
     <string name="action_play_tone">Reproducir formante</string>
     <string name="action_play_consonant">Reproducir consonante</string>
     <string name="action_shadow_this">Sondear sonido</string>
-
     <string name="drill_prompt_title">Escuche y elija el fonema correspondiente</string>
     <string name="action_play_target">Reproducir sonido objetivo</string>
     <string name="action_next_pair">Siguiente par mínimo</string>
@@ -22,7 +19,6 @@
     <string name="confusion_matrix_title">Análisis de confusión acústica</string>
     <string name="confusion_matrix_locked_note">Desbloquee Pro para ver el desglose multilingüe y exportaciones Anki/PDF.</string>
     <string name="pro_unlock_cta">Desbloquear Pro</string>
-
     <string name="action_play_ab_loop">Reproducir bucle AB</string>
     <string name="action_stop_loop">Detener bucle</string>
     <string name="action_record_take">Grabar toma</string>
@@ -31,7 +27,6 @@
     <string name="action_ai_coach">Entrenador IA</string>
     <string name="export_studio_title">Estudio de exportación</string>
     <string name="saved_takes_title">Tomas de sombra guardadas</string>
-
     <string name="pro_upgrade_title">FormantDeck Pro</string>
     <string name="pro_active_title">FormantDeck Pro activo</string>
     <string name="pro_subtitle">Entrenamiento multimodal de articulación con Gemini 2.5 Flash, exportaciones Anki y PDF, análisis de confusión y sincronización en la nube.</string>
@@ -45,7 +40,6 @@
     <string name="action_sync_now">Sincronizar ahora</string>
     <string name="debug_pro_preview_title">Depurar / Probar vista previa Pro</string>
     <string name="debug_pro_preview_desc">Alternar nivel Pro localmente para pruebas offline sin facturación de Google Play.</string>
-
     <string name="settings_title">Ajustes de estudio</string>
     <string name="settings_theme_label">Apariencia</string>
     <string name="settings_dynamic_color">Color dinámico Material You</string>
@@ -55,11 +49,38 @@
     <string name="action_import_deck">Importar mazo</string>
     <string name="action_privacy_policy">Política de privacidad</string>
     <string name="action_close">Cerrar</string>
-
     <string name="tile_shadowing_label">Mazo sombra</string>
     <string name="tile_shadowing_subtitle">Grabadora IPA 1 toque</string>
     <string name="shortcut_atlas_short">Atlas IPA</string>
     <string name="shortcut_atlas_long">Abrir trapezoide vocálico IPA</string>
     <string name="shortcut_shadow_short">Mazo sombra</string>
     <string name="shortcut_shadow_long">Abrir grabadora de pronunciación</string>
-<string name="pro_pill_active">PRO</string><string name="pro_pill_upgrade">Hazte Pro</string><string name="custom_formant_probe">Sonda de formantes personalizada (~/%1/)</string><string name="consonant_voiced">Sonora</string><string name="consonant_voiceless">Sorda</string><string name="consonant_center_bw">Energía central %1 Hz  •  Ancho de banda %2 Hz</string><string name="action_hear_ipa">Escuchar %1</string><string name="drill_feedback_correct">Correcto: %1 (%2)</string><string name="drill_feedback_target">El objetivo era %1 (%2)</string><string name="label_language_family">Familia de idiomas</string><string name="label_contrast">Etiqueta de contraste</string><string name="label_word_a">Palabra A</string><string name="label_ipa_a">IPA A (ej. /iː/)</string><string name="label_word_b">Palabra B</string><string name="label_ipa_b">IPA B (ej. /ɪ/)</string><string name="action_save">Guardar</string><string name="action_cancel">Cancelar</string><string name="badge_best_value">MEJOR VALOR</string><string name="cloud_signed_in_as">Conectado como %1</string><string name="label_paste_anki_json">Pegar JSON de Anki de FormantDeck</string><string name="ab_loop_range">Bucle AB %1–%2</string><string name="playback_speed_fmt">Velocidad %1×</string><string name="coach_gemini_title">Entrenador Gemini 2.5 Flash</string><string name="coach_offline_title">Entrenador acústico offline</string><string name="action_delete_take">Eliminar toma</string><string name="taken_formants_est">F1 est. %1 Hz / F2 est. %2 Hz</string><string name="a11y_loop_start">Punto A de inicio de bucle</string><string name="a11y_loop_end">Punto B de fin de bucle</string></resources>
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">Hazte Pro</string>
+    <string name="custom_formant_probe">Sonda de formantes personalizada (~/%1$s/)</string>
+    <string name="consonant_voiced">Sonora</string>
+    <string name="consonant_voiceless">Sorda</string>
+    <string name="consonant_center_bw">Energía central %1$d Hz  •  Ancho de banda %2$d Hz</string>
+    <string name="action_hear_ipa">Escuchar %1$s</string>
+    <string name="drill_feedback_correct">Correcto: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">El objetivo era %1$s (%2$s)</string>
+    <string name="label_language_family">Familia de idiomas</string>
+    <string name="label_contrast">Etiqueta de contraste</string>
+    <string name="label_word_a">Palabra A</string>
+    <string name="label_ipa_a">IPA A (ej. /iː/)</string>
+    <string name="label_word_b">Palabra B</string>
+    <string name="label_ipa_b">IPA B (ej. /ɪ/)</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="badge_best_value">MEJOR VALOR</string>
+    <string name="cloud_signed_in_as">Conectado como %1$s</string>
+    <string name="label_paste_anki_json">Pegar JSON de Anki de FormantDeck</string>
+    <string name="ab_loop_range">Bucle AB %1$s–%2$s</string>
+    <string name="playback_speed_fmt">Velocidad %1$s×</string>
+    <string name="coach_gemini_title">Entrenador Gemini 2.5 Flash</string>
+    <string name="coach_offline_title">Entrenador acústico offline</string>
+    <string name="action_delete_take">Eliminar toma</string>
+    <string name="taken_formants_est">F1 est. %1$d Hz / F2 est. %2$d Hz</string>
+    <string name="a11y_loop_start">Punto A de inicio de bucle</string>
+    <string name="a11y_loop_end">Punto B de fin de bucle</string>
+</resources>

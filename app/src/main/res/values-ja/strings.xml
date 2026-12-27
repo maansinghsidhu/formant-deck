@@ -1,19 +1,16 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FormantDeck</string>
     <string name="brand_name">FormantDeck</string>
     <string name="brand_subtitle">エディトリアルIPA &amp; 音声シャドーイングスタジオ</string>
-
     <string name="deck_mode_atlas">アトラス</string>
     <string name="deck_mode_ear_drill">耳鳴りドリル</string>
     <string name="deck_mode_shadowing">シャドーイング</string>
-
     <string name="atlas_vowels_tab">母音台形図</string>
     <string name="atlas_consonants_tab">子音チャート</string>
     <string name="action_play_tone">フォルマントを再生</string>
     <string name="action_play_consonant">子音を再生</string>
     <string name="action_shadow_this">シャドーイングする</string>
-
     <string name="drill_prompt_title">聞いて対応する音素を選択してください</string>
     <string name="action_play_target">ターゲット音声を再生</string>
     <string name="action_next_pair">次のミニマル・ペア</string>
@@ -22,7 +19,6 @@
     <string name="confusion_matrix_title">音響混同分析</string>
     <string name="confusion_matrix_locked_note">Proを解除して多言語混同分析とAnki/PDFエクスポートを表示します。</string>
     <string name="pro_unlock_cta">Proにアップグレード</string>
-
     <string name="action_play_ab_loop">ABループ再生</string>
     <string name="action_stop_loop">ループ停止</string>
     <string name="action_record_take">テイクを録音</string>
@@ -31,7 +27,6 @@
     <string name="action_ai_coach">AIコーチ</string>
     <string name="export_studio_title">エクスポートスタジオ</string>
     <string name="saved_takes_title">保存されたシャドーイングテイク</string>
-
     <string name="pro_upgrade_title">FormantDeck Pro</string>
     <string name="pro_active_title">FormantDeck Pro有効</string>
     <string name="pro_subtitle">Gemini 2.5 Flashによるマルチモーダル発音指導、Anki &amp; PDFエクスポート、混同分析、クラウド同期。</string>
@@ -45,7 +40,6 @@
     <string name="action_sync_now">今すぐ同期</string>
     <string name="debug_pro_preview_title">Proプレビューのデバッグ / テスト</string>
     <string name="debug_pro_preview_desc">Google Play課金なしでオフラインテスト用にProプランをローカルで切り替えます。</string>
-
     <string name="settings_title">スタジオ設定</string>
     <string name="settings_theme_label">外観</string>
     <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
@@ -55,11 +49,38 @@
     <string name="action_import_deck">デッキをインポート</string>
     <string name="action_privacy_policy">プライバシーポリシー</string>
     <string name="action_close">閉じる</string>
-
     <string name="tile_shadowing_label">シャドーデッキ</string>
     <string name="tile_shadowing_subtitle">1タップIPAレコーダー</string>
     <string name="shortcut_atlas_short">IPAアトラス</string>
     <string name="shortcut_atlas_long">IPA母音台形図を開く</string>
     <string name="shortcut_shadow_short">シャドーデッキ</string>
     <string name="shortcut_shadow_long">発音シャドーイングレコーダーを開く</string>
-<string name="pro_pill_active">PRO</string><string name="pro_pill_upgrade">Proにアップグレード</string><string name="custom_formant_probe">カスタムフォルマントプローブ (~/%1/)</string><string name="consonant_voiced">有声</string><string name="consonant_voiceless">無声</string><string name="consonant_center_bw">中心エネルギー %1 Hz  •  帯域幅 %2 Hz</string><string name="action_hear_ipa">%1 を聞く</string><string name="drill_feedback_correct">正解: %1 (%2)</string><string name="drill_feedback_target">ターゲットは %1 (%2) でした</string><string name="label_language_family">言語ファミリー</string><string name="label_contrast">対立ラベル</string><string name="label_word_a">単語 A</string><string name="label_ipa_a">IPA A (例: /iː/)</string><string name="label_word_b">単語 B</string><string name="label_ipa_b">IPA B (例: /ɪ/)</string><string name="action_save">保存</string><string name="action_cancel">キャンセル</string><string name="badge_best_value">ベストバリュー</string><string name="cloud_signed_in_as">%1 としてサインイン中</string><string name="label_paste_anki_json">FormantDeck Anki JSONを貼り付け</string><string name="ab_loop_range">ABループ %1–%2</string><string name="playback_speed_fmt">速度 %1×</string><string name="coach_gemini_title">Gemini 2.5 Flash コーチ</string><string name="coach_offline_title">オフライン音響コーチ</string><string name="action_delete_take">テイクを削除</string><string name="taken_formants_est">推定 F1 %1 Hz / F2 %2 Hz</string><string name="a11y_loop_start">ループ開始 Aポイント</string><string name="a11y_loop_end">ループ終了 Bポイント</string></resources>
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">Proにアップグレード</string>
+    <string name="custom_formant_probe">カスタムフォルマントプローブ (~/%1$s/)</string>
+    <string name="consonant_voiced">有声</string>
+    <string name="consonant_voiceless">無声</string>
+    <string name="consonant_center_bw">中心エネルギー %1$d Hz  •  帯域幅 %2$d Hz</string>
+    <string name="action_hear_ipa">%1$s を聞く</string>
+    <string name="drill_feedback_correct">正解: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">ターゲットは %1$s (%2$s) でした</string>
+    <string name="label_language_family">言語ファミリー</string>
+    <string name="label_contrast">対立ラベル</string>
+    <string name="label_word_a">単語 A</string>
+    <string name="label_ipa_a">IPA A (例: /iː/)</string>
+    <string name="label_word_b">単語 B</string>
+    <string name="label_ipa_b">IPA B (例: /ɪ/)</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="badge_best_value">ベストバリュー</string>
+    <string name="cloud_signed_in_as">%1$s としてサインイン中</string>
+    <string name="label_paste_anki_json">FormantDeck Anki JSONを貼り付け</string>
+    <string name="ab_loop_range">ABループ %1$s–%2$s</string>
+    <string name="playback_speed_fmt">速度 %1$s×</string>
+    <string name="coach_gemini_title">Gemini 2.5 Flash コーチ</string>
+    <string name="coach_offline_title">オフライン音響コーチ</string>
+    <string name="action_delete_take">テイクを削除</string>
+    <string name="taken_formants_est">推定 F1 %1$d Hz / F2 %2$d Hz</string>
+    <string name="a11y_loop_start">ループ開始 Aポイント</string>
+    <string name="a11y_loop_end">ループ終了 Bポイント</string>
+</resources>
