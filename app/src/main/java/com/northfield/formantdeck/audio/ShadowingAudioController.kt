@@ -163,15 +163,7 @@ class ShadowingAudioController(
 
         if (track == null || track.state != AudioTrack.STATE_INITIALIZED) {
             track?.release()
-            // Fallback simulated progress ticker (e.g. under Robolectric/headless environment)
-            val stepMs = ((slice.size * 1000.0 / sampleRate) / speed / 10.0).toLong().coerceAtLeast(20L)
-            do {
-                for (step in 0..10) {
-                    if (!kotlinx.coroutines.currentCoroutineContext().isActive) return
-                    _playbackProgress.value = loopStartFraction + (loopEndFraction - loopStartFraction) * (step / 10f)
-                    delay(stepMs)
-                }
-            } while (loop && kotlinx.coroutines.currentCoroutineContext().isActive)
+            simulateProgressLoop(slice.size, sampleRate, speed, loopStartFraction, loopEndFraction, loop)
             return
         }
 
@@ -186,6 +178,32 @@ class ShadowingAudioController(
         } finally {
             runCatching { track.stop() }
             runCatching { track.release() }
+        }
+    }
+
+    private suspend fun simulateProgressLoop(
+        sliceSize: Int,
+        sampleRate: Int,
+        speed: Float,
+        loopStartFraction: Float,
+        loopEndFraction: Float,
+        loop: Boolean,
+    ) {
+        val stepMs = ((sliceSize * 1000.0 / sampleRate) / speed / 10.0).toLong().coerceAtLeast(20L)
+        do {
+            emitProgressSteps(stepMs, loopStartFraction, loopEndFraction)
+        } while (loop && kotlinx.coroutines.currentCoroutineContext().isActive)
+    }
+
+    private suspend fun emitProgressSteps(
+        stepMs: Long,
+        loopStartFraction: Float,
+        loopEndFraction: Float,
+    ) {
+        for (step in 0..10) {
+            if (!kotlinx.coroutines.currentCoroutineContext().isActive) return
+            _playbackProgress.value = loopStartFraction + (loopEndFraction - loopStartFraction) * (step / 10f)
+            delay(stepMs)
         }
     }
 
