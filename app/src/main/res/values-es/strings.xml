@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">FormantDeck</string>
     <string name="brand_name">FormantDeck</string>
@@ -62,4 +62,4 @@
     <string name="shortcut_atlas_long">Abrir trapezoide vocálico IPA</string>
     <string name="shortcut_shadow_short">Mazo sombra</string>
     <string name="shortcut_shadow_long">Abrir grabadora de pronunciación</string>
-</resources>
+<string name="pro_pill_active">PRO</string><string name="pro_pill_upgrade">Hazte Pro</string><string name="custom_formant_probe">Sonda de formantes personalizada (~/%1/)</string><string name="consonant_voiced">Sonora</string><string name="consonant_voiceless">Sorda</string><string name="consonant_center_bw">Energía central %1 Hz  •  Ancho de banda %2 Hz</string><string name="action_hear_ipa">Escuchar %1</string><string name="drill_feedback_correct">Correcto: %1 (%2)</string><string name="drill_feedback_target">El objetivo era %1 (%2)</string><string name="label_language_family">Familia de idiomas</string><string name="label_contrast">Etiqueta de contraste</string><string name="label_word_a">Palabra A</string><string name="label_ipa_a">IPA A (ej. /iː/)</string><string name="label_word_b">Palabra B</string><string name="label_ipa_b">IPA B (ej. /ɪ/)</string><string name="action_save">Guardar</string><string name="action_cancel">Cancelar</string><string name="badge_best_value">MEJOR VALOR</string><string name="cloud_signed_in_as">Conectado como %1</string><string name="label_paste_anki_json">Pegar JSON de Anki de FormantDeck</string><string name="ab_loop_range">Bucle AB %1–%2</string><string name="playback_speed_fmt">Velocidad %1×</string><string name="coach_gemini_title">Entrenador Gemini 2.5 Flash</string><string name="coach_offline_title">Entrenador acústico offline</string><string name="action_delete_take">Eliminar toma</string><string name="taken_formants_est">F1 est. %1 Hz / F2 est. %2 Hz</string><string name="a11y_loop_start">Punto A de inicio de bucle</string><string name="a11y_loop_end">Punto B de fin de bucle</string></resources>

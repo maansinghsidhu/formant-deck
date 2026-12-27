@@ -62,4 +62,33 @@
     <string name="shortcut_atlas_long">IPA 모음 사다리꼴 열기</string>
     <string name="shortcut_shadow_short">섀도 덱</string>
     <string name="shortcut_shadow_long">발음 섀도잉 녹음기 열기</string>
+
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">Pro 업그레이드</string>
+    <string name="custom_formant_probe">사용자 지정 포먼트 프로브 (~/%1$s/)</string>
+    <string name="consonant_voiced">유성음</string>
+    <string name="consonant_voiceless">무성음</string>
+    <string name="consonant_center_bw">중심 에너지 %1$d Hz  •  대역폭 %2$d Hz</string>
+    <string name="action_hear_ipa">%1$s 듣기</string>
+    <string name="drill_feedback_correct">정답: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">정답은 %1$s (%2$s)입니다</string>
+    <string name="label_language_family">어족</string>
+    <string name="label_contrast">대조 레이블</string>
+    <string name="label_word_a">단어 A</string>
+    <string name="label_ipa_a">IPA A (예: /iː/)</string>
+    <string name="label_word_b">단어 B</string>
+    <string name="label_ipa_b">IPA B (예: /ɪ/)</string>
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="badge_best_value">최고 가성비</string>
+    <string name="cloud_signed_in_as">%1$s 계정으로 로그인됨</string>
+    <string name="label_paste_anki_json">FormantDeck Anki JSON 붙여넣기</string>
+    <string name="ab_loop_range">AB 루프 %1$s–%2$s</string>
+    <string name="playback_speed_fmt">속도 %1$s×</string>
+    <string name="coach_gemini_title">Gemini 2.5 Flash 코치</string>
+    <string name="coach_offline_title">오프라인 음향 코치</string>
+    <string name="action_delete_take">녹음 삭제</string>
+    <string name="taken_formants_est">추정 F1 %1$d Hz / F2 %2$d Hz</string>
+    <string name="a11y_loop_start">루프 시작 A 지점</string>
+    <string name="a11y_loop_end">루프 끝 B 지점</string>
 </resources>

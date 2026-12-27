@@ -236,13 +236,13 @@ private fun DrillChallengeCard(
                     onClick = { onPlaySide(true) },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Hear ${pair.ipaA}")
+                    Text(stringResource(R.string.action_hear_ipa, pair.ipaA))
                 }
                 TextButton(
                     onClick = { onPlaySide(false) },
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Hear ${pair.ipaB}")
+                    Text(stringResource(R.string.action_hear_ipa, pair.ipaB))
                 }
             }
 
@@ -264,11 +264,11 @@ private fun DrillChallengeCard(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            text = if (correct) {
-                                "Correct: ${q.targetWord} (${q.targetIpa})"
-                            } else {
-                                "Target was ${q.targetWord} (${q.targetIpa})"
-                            },
+                            text = stringResource(
+                                if (correct) R.string.drill_feedback_correct else R.string.drill_feedback_target,
+                                q.targetWord,
+                                q.targetIpa,
+                            ),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                         )
@@ -428,37 +428,37 @@ fun AddCustomPairDialog(
                 OutlinedTextField(
                     value = family,
                     onValueChange = { family = it },
-                    label = { Text("Language Family") },
+                    label = { Text(stringResource(R.string.label_language_family)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = contrast,
                     onValueChange = { contrast = it },
-                    label = { Text("Contrast Label") },
+                    label = { Text(stringResource(R.string.label_contrast)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = wordA,
                     onValueChange = { wordA = it },
-                    label = { Text("Word A") },
+                    label = { Text(stringResource(R.string.label_word_a)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = ipaA,
                     onValueChange = { ipaA = it },
-                    label = { Text("IPA A (e.g. /iː/)") },
+                    label = { Text(stringResource(R.string.label_ipa_a)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = wordB,
                     onValueChange = { wordB = it },
-                    label = { Text("Word B") },
+                    label = { Text(stringResource(R.string.label_word_b)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = ipaB,
                     onValueChange = { ipaB = it },
-                    label = { Text("IPA B (e.g. /ɪ/)") },
+                    label = { Text(stringResource(R.string.label_ipa_b)) },
                     singleLine = true,
                 )
             }
@@ -467,12 +467,12 @@ fun AddCustomPairDialog(
             Button(
                 onClick = { onConfirm(family, contrast, wordA, ipaA, wordB, ipaB) },
             ) {
-                Text("Save")
+                Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

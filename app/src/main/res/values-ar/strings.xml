@@ -62,4 +62,33 @@
     <string name="shortcut_atlas_long">فتح شبه منحرف الحركات IPA</string>
     <string name="shortcut_shadow_short">مجموعة التظليل</string>
     <string name="shortcut_shadow_long">فتح مسجل تظليل النطق</string>
+
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">الترقية إلى Pro</string>
+    <string name="custom_formant_probe">مسبار الرنين المخصص (~/%1$s/)</string>
+    <string name="consonant_voiced">مجهور</string>
+    <string name="consonant_voiceless">مهموس</string>
+    <string name="consonant_center_bw">طاقة المركز %1$d هرتز  •  عرض النطاق %2$d هرتز</string>
+    <string name="action_hear_ipa">سماع %1$s</string>
+    <string name="drill_feedback_correct">صحيح: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">الهدف كان %1$s (%2$s)</string>
+    <string name="label_language_family">عائلة اللغة</string>
+    <string name="label_contrast">تسمية التباين</string>
+    <string name="label_word_a">الكلمة أ</string>
+    <string name="label_ipa_a">IPA أ (مثلاً /iː/)</string>
+    <string name="label_word_b">الكلمة ب</string>
+    <string name="label_ipa_b">IPA ب (مثلاً /ɪ/)</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="badge_best_value">أفضل قيمة</string>
+    <string name="cloud_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="label_paste_anki_json">لصق ملف JSON لـ FormantDeck Anki</string>
+    <string name="ab_loop_range">حلقة AB %1$s–%2$s</string>
+    <string name="playback_speed_fmt">السرعة %1$s×</string>
+    <string name="coach_gemini_title">مدرب Gemini 2.5 Flash</string>
+    <string name="coach_offline_title">المدرب الصوتي غير المتصل</string>
+    <string name="action_delete_take">حذف التسجيل</string>
+    <string name="taken_formants_est">تقدير F1 %1$d هرتز / F2 %2$d هرتز</string>
+    <string name="a11y_loop_start">نقطة بداية الحلقة أ</string>
+    <string name="a11y_loop_end">نقطة نهاية الحلقة ب</string>
 </resources>

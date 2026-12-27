@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">FormantDeck</string>
     <string name="brand_name">FormantDeck</string>
@@ -62,4 +62,4 @@
     <string name="shortcut_atlas_long">Apri trapezio vocalico IPA</string>
     <string name="shortcut_shadow_short">Mazzo Shadow</string>
     <string name="shortcut_shadow_long">Apri registratore di pronuncia</string>
-</resources>
+<string name="pro_pill_active">PRO</string><string name="pro_pill_upgrade">Passa a Pro</string><string name="custom_formant_probe">Sonda formantica personalizzata (~/%1/)</string><string name="consonant_voiced">Sonora</string><string name="consonant_voiceless">Sorda</string><string name="consonant_center_bw">Energia centrale %1 Hz  •  Larghezza di banda %2 Hz</string><string name="action_hear_ipa">Ascolta %1</string><string name="drill_feedback_correct">Corretto: %1 (%2)</string><string name="drill_feedback_target">Il bersaglio era %1 (%2)</string><string name="label_language_family">Famiglia linguistica</string><string name="label_contrast">Etichetta di contrasto</string><string name="label_word_a">Parola A</string><string name="label_ipa_a">IPA A (es. /iː/)</string><string name="label_word_b">Parola B</string><string name="label_ipa_b">IPA B (es. /ɪ/)</string><string name="action_save">Salva</string><string name="action_cancel">Annulla</string><string name="badge_best_value">MAGGIOR VALORE</string><string name="cloud_signed_in_as">Accesso effettuato come %1</string><string name="label_paste_anki_json">Incolla JSON Anki di FormantDeck</string><string name="ab_loop_range">Loop AB %1–%2</string><string name="playback_speed_fmt">Velocità %1×</string><string name="coach_gemini_title">Coach Gemini 2.5 Flash</string><string name="coach_offline_title">Coach acustico offline</string><string name="action_delete_take">Elimina ripresa</string><string name="taken_formants_est">F1 st. %1 Hz / F2 st. %2 Hz</string><string name="a11y_loop_start">Punto A inizio loop</string><string name="a11y_loop_end">Punto B fine loop</string></resources>

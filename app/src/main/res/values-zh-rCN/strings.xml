@@ -62,4 +62,33 @@
     <string name="shortcut_atlas_long">打开 IPA 元音梯形图</string>
     <string name="shortcut_shadow_short">跟读牌组</string>
     <string name="shortcut_shadow_long">打开语音跟读录音机</string>
+
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">升级 Pro</string>
+    <string name="custom_formant_probe">自定义共振峰探测 (~/%1$s/)</string>
+    <string name="consonant_voiced">浊音</string>
+    <string name="consonant_voiceless">清音</string>
+    <string name="consonant_center_bw">中心能量 %1$d Hz  •  带宽 %2$d Hz</string>
+    <string name="action_hear_ipa">试听 %1$s</string>
+    <string name="drill_feedback_correct">正确：%1$s (%2$s)</string>
+    <string name="drill_feedback_target">目标是 %1$s (%2$s)</string>
+    <string name="label_language_family">语系</string>
+    <string name="label_contrast">对比标签</string>
+    <string name="label_word_a">单词 A</string>
+    <string name="label_ipa_a">IPA A (如 /iː/)</string>
+    <string name="label_word_b">单词 B</string>
+    <string name="label_ipa_b">IPA B (如 /ɪ/)</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="badge_best_value">超值推荐</string>
+    <string name="cloud_signed_in_as">已登录：%1$s</string>
+    <string name="label_paste_anki_json">粘贴 FormantDeck Anki JSON</string>
+    <string name="ab_loop_range">AB 循环 %1$s–%2$s</string>
+    <string name="playback_speed_fmt">语速 %1$s×</string>
+    <string name="coach_gemini_title">Gemini 2.5 Flash 教练</string>
+    <string name="coach_offline_title">离线声学教练</string>
+    <string name="action_delete_take">删除录音</string>
+    <string name="taken_formants_est">估算 F1 %1$d Hz / F2 %2$d Hz</string>
+    <string name="a11y_loop_start">循环起点 A</string>
+    <string name="a11y_loop_end">循环终点 B</string>
 </resources>

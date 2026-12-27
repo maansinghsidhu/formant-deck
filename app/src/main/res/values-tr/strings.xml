@@ -62,4 +62,33 @@
     <string name="shortcut_atlas_long">IPA Ünlü Trapezoidini Aç</string>
     <string name="shortcut_shadow_short">Gölge Destesi</string>
     <string name="shortcut_shadow_long">Telaffuz Gölgeleme Kaydedicisini Aç</string>
+
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">Pro\'ya Geç</string>
+    <string name="custom_formant_probe">Özel Formant Probu (~/%1$s/)</string>
+    <string name="consonant_voiced">Ötümlü</string>
+    <string name="consonant_voiceless">Ötümsüz</string>
+    <string name="consonant_center_bw">Merkez Enerji %1$d Hz  •  BG %2$d Hz</string>
+    <string name="action_hear_ipa">%1$s Dinle</string>
+    <string name="drill_feedback_correct">Doğru: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">Hedef %1$s (%2$s) idi</string>
+    <string name="label_language_family">Dil Ailesi</string>
+    <string name="label_contrast">Karşıtlık Etiketi</string>
+    <string name="label_word_a">Sözcük A</string>
+    <string name="label_ipa_a">IPA A (örn. /iː/)</string>
+    <string name="label_word_b">Sözcük B</string>
+    <string name="label_ipa_b">IPA B (örn. /ɪ/)</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="badge_best_value">EN İYİ DEĞER</string>
+    <string name="cloud_signed_in_as">%1$s olarak oturum açıldı</string>
+    <string name="label_paste_anki_json">FormantDeck Anki JSON Yapıştırın</string>
+    <string name="ab_loop_range">AB Döngüsü %1$s–%2$s</string>
+    <string name="playback_speed_fmt">Hız %1$s×</string>
+    <string name="coach_gemini_title">Gemini 2.5 Flash Koçu</string>
+    <string name="coach_offline_title">Çevrimdışı Akustik Koç</string>
+    <string name="action_delete_take">Kaydı sil</string>
+    <string name="taken_formants_est">Tahmini F1 %1$d Hz / F2 %2$d Hz</string>
+    <string name="a11y_loop_start">Döngü başlangıç noktası A</string>
+    <string name="a11y_loop_end">Döngü bitiş noktası B</string>
 </resources>
