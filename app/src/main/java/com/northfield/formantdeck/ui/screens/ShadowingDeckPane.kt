@@ -183,7 +183,7 @@ private fun LoopControlsCard(
                         onClick = { onSetSpeed(opt) },
                         label = {
                             Text(
-                                text = "${opt}×",
+                                text = "$opt×",
                                 style = MaterialTheme.typography.labelMedium.tabular(),
                             )
                         },

@@ -11,6 +11,7 @@ import android.media.MediaRecorder
 import android.media.PlaybackParams
 import androidx.core.content.ContextCompat
 import com.northfield.formantdeck.domain.FormantSynthesizer
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -21,7 +22,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.roundToInt
 
 class ShadowingAudioController(
     private val context: Context,

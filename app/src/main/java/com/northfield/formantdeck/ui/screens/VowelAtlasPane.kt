@@ -199,8 +199,8 @@ private fun VowelInspectorCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                FormantBadge("F1", "${probeF1Hz} Hz", Modifier.weight(1f))
-                FormantBadge("F2", "${probeF2Hz} Hz", Modifier.weight(1f))
+                FormantBadge("F1", "$probeF1Hz Hz", Modifier.weight(1f))
+                FormantBadge("F2", "$probeF2Hz Hz", Modifier.weight(1f))
                 FormantBadge("F3", "${vowel.f3Hz} Hz", Modifier.weight(1f))
             }
 

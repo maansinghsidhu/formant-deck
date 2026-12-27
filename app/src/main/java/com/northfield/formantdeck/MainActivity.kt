@@ -19,8 +19,8 @@ import com.northfield.formantdeck.ui.FormantDeckViewModel
 import com.northfield.formantdeck.ui.FormantDeckViewModelFactory
 import com.northfield.formantdeck.ui.screens.AcousticDeckScreen
 import com.northfield.formantdeck.ui.theme.FormantDeckTheme
-import kotlinx.coroutines.launch
 import java.io.File
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val app by lazy { application as FormantDeckApplication }

@@ -33,6 +33,8 @@ import com.northfield.formantdeck.domain.MinimalPair
 import com.northfield.formantdeck.domain.MinimalPairScheduler
 import com.northfield.formantdeck.domain.PairMasteryStats
 import com.northfield.formantdeck.domain.PhoneticCatalog
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -41,8 +43,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.UUID
 
 enum class DeckMode {
     ATLAS,

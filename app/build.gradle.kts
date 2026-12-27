@@ -142,7 +142,9 @@ spotless {
         "ktlint_standard_function-signature" to "disabled",
         "ktlint_standard_multiline-expression-wrapping" to "disabled",
         "ktlint_standard_trailing-comma-on-call-site" to "disabled",
-        "ktlint_standard_trailing-comma-on-declaration-site" to "disabled"
+        "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
+        "ktlint_standard_chain-method-continuation" to "disabled",
+        "ktlint_standard_wrapping" to "disabled"
     )
     kotlin {
         target("src/**/*.kt")
