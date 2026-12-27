@@ -252,14 +252,14 @@ class ShadowingAudioController(
                 AudioFormat.ENCODING_PCM_16BIT,
                 maxOf(minBuf * 2, 8192),
             )
-        }.getOrNull() ?: return null
+        }.getOrNull()
 
-        if (recorder.state != AudioRecord.STATE_INITIALIZED) {
-            recorder.release()
-            return null
+        return if (recorder == null || recorder.state != AudioRecord.STATE_INITIALIZED) {
+            recorder?.release()
+            null
+        } else {
+            readPcmFromRecorder(recorder, durationMs, sampleRate)
         }
-
-        return readPcmFromRecorder(recorder, durationMs, sampleRate)
     }
 
     private fun readPcmFromRecorder(
