@@ -39,7 +39,7 @@
     <string name="action_subscribe">选择</string>
     <string name="action_restore_purchases">恢复购买</string>
     <string name="cloud_sync_title">可选云同步</string>
-    <string name="cloud_sync_optional_desc">默认 100% 离线。仅当您需要多设备 Firestore 备份时才使用 Google 登录。</string>
+    <string name="cloud_sync_optional_desc" formatted="false">默认 100% 离线。仅当您需要多设备 Firestore 备份时才使用 Google 登录。</string>
     <string name="action_google_signin">使用 Google 登录</string>
     <string name="action_sign_out">退出登录</string>
     <string name="action_sync_now">立即同步</string>

@@ -39,7 +39,7 @@
     <string name="action_subscribe">Auswählen</string>
     <string name="action_restore_purchases">Käufe wiederherstellen</string>
     <string name="cloud_sync_title">Optionale Cloud-Synchronisierung</string>
-    <string name="cloud_sync_optional_desc">Standardmäßig 100% offline. Melden Sie sich mit Google an, wenn Sie geräteübergreifende Firestore-Backups wünschen.</string>
+    <string name="cloud_sync_optional_desc" formatted="false">Standardmäßig 100% offline. Melden Sie sich mit Google an, wenn Sie geräteübergreifende Firestore-Backups wünschen.</string>
     <string name="action_google_signin">Mit Google anmelden</string>
     <string name="action_sign_out">Abmelden</string>
     <string name="action_sync_now">Jetzt synchronisieren</string>

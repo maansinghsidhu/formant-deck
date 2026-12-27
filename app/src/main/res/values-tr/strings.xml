@@ -39,7 +39,7 @@
     <string name="action_subscribe">Seç</string>
     <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
     <string name="cloud_sync_title">İsteğe Bağlı Bulut Senkronizasyonu</string>
-    <string name="cloud_sync_optional_desc">Varsayılan olarak %100 çevrimdışı. Çok cihazlı Firestore yedeği istiyorsanız Google ile oturum açın.</string>
+    <string name="cloud_sync_optional_desc" formatted="false">Varsayılan olarak %100 çevrimdışı. Çok cihazlı Firestore yedeği istiyorsanız Google ile oturum açın.</string>
     <string name="action_google_signin">Google ile Oturum Aç</string>
     <string name="action_sign_out">Oturumu Kapat</string>
     <string name="action_sync_now">Şimdi Senkronize Et</string>

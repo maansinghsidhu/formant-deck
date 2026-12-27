@@ -229,6 +229,13 @@ class ShadowingAudioController(
     }
 
     private fun captureMicPcm(durationMs: Int): ShortArray? {
+        if (ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.RECORD_AUDIO,
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return null
+        }
         val sampleRate = FormantSynthesizer.SAMPLE_RATE
         val minBuf = AudioRecord.getMinBufferSize(
             sampleRate,

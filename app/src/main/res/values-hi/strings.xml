@@ -39,7 +39,7 @@
     <string name="action_subscribe">चुनें</string>
     <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
     <string name="cloud_sync_title">वैकल्पिक क्लाउड सिंक</string>
-    <string name="cloud_sync_optional_desc">डिफ़ॉल्ट रूप से 100% ऑफ़लाइन। मल्टी-डिवाइस Firestore बैकअप के लिए ही Google से साइन इन करें।</string>
+    <string name="cloud_sync_optional_desc" formatted="false">डिफ़ॉल्ट रूप से 100% ऑफ़लाइन। मल्टी-डिवाइस Firestore बैकअप के लिए ही Google से साइन इन करें।</string>
     <string name="action_google_signin">Google से साइन इन करें</string>
     <string name="action_sign_out">साइन आउट करें</string>
     <string name="action_sync_now">अभी सिंक करें</string>

@@ -39,7 +39,7 @@
     <string name="action_subscribe">Choose</string>
     <string name="action_restore_purchases">Restore Purchases</string>
     <string name="cloud_sync_title">Optional Cloud Sync</string>
-    <string name="cloud_sync_optional_desc">100% offline by default. Sign in with Google only if you want multi-device Firestore backup.</string>
+    <string name="cloud_sync_optional_desc" formatted="false">100% offline by default. Sign in with Google only if you want multi-device Firestore backup.</string>
     <string name="action_google_signin">Sign in with Google</string>
     <string name="action_sign_out">Sign Out</string>
     <string name="action_sync_now">Sync Now</string>

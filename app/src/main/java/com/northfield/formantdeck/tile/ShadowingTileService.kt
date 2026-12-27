@@ -1,5 +1,6 @@
 package com.northfield.formantdeck.tile
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
@@ -36,9 +37,14 @@ class ShadowingTileService : TileService() {
             )
             startActivityAndCollapse(pending)
         } else {
-            @Suppress("DEPRECATION")
-            startActivityAndCollapse(intent)
+            startLegacyTileActivity(intent)
         }
+    }
+
+    @SuppressLint("StartActivityAndCollapseDeprecated")
+    @Suppress("DEPRECATION")
+    private fun startLegacyTileActivity(intent: Intent) {
+        startActivityAndCollapse(intent)
     }
 
     private companion object {

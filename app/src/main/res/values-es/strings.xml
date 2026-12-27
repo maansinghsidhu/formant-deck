@@ -39,7 +39,7 @@
     <string name="action_subscribe">Elegir</string>
     <string name="action_restore_purchases">Restaurar compras</string>
     <string name="cloud_sync_title">Sincronización en la nube opcional</string>
-    <string name="cloud_sync_optional_desc">100% sin conexión por defecto. Inicie sesión con Google solo si desea respaldo multi-dispositivo en Firestore.</string>
+    <string name="cloud_sync_optional_desc" formatted="false">100% sin conexión por defecto. Inicie sesión con Google solo si desea respaldo multi-dispositivo en Firestore.</string>
     <string name="action_google_signin">Iniciar sesión con Google</string>
     <string name="action_sign_out">Cerrar sesión</string>
     <string name="action_sync_now">Sincronizar ahora</string>

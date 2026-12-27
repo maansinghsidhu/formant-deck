@@ -39,7 +39,7 @@
     <string name="action_subscribe">Pilih</string>
     <string name="action_restore_purchases">Pulihkan Pembelian</string>
     <string name="cloud_sync_title">Sinkronisasi Cloud Opsional</string>
-    <string name="cloud_sync_optional_desc">100% offline secara default. Masuk dengan Google hanya jika Anda ingin cadangan Firestore multi-perangkat.</string>
+    <string name="cloud_sync_optional_desc" formatted="false">100% offline secara default. Masuk dengan Google hanya jika Anda ingin cadangan Firestore multi-perangkat.</string>
     <string name="action_google_signin">Masuk dengan Google</string>
     <string name="action_sign_out">Keluar</string>
     <string name="action_sync_now">Sinkronkan Sekarang</string>

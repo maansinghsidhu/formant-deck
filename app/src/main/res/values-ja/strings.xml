@@ -39,7 +39,7 @@
     <string name="action_subscribe">選択</string>
     <string name="action_restore_purchases">購入を復元</string>
     <string name="cloud_sync_title">オプションのクラウド同期</string>
-    <string name="cloud_sync_optional_desc">デフォルトで100%オフライン。複数端末でFirestoreバックアップを行う場合のみGoogleでサインインしてください。</string>
+    <string name="cloud_sync_optional_desc" formatted="false">デフォルトで100%オフライン。複数端末でFirestoreバックアップを行う場合のみGoogleでサインインしてください。</string>
     <string name="action_google_signin">Googleでサインイン</string>
     <string name="action_sign_out">サインアウト</string>
     <string name="action_sync_now">今すぐ同期</string>

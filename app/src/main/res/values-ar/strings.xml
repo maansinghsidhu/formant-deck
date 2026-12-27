@@ -39,7 +39,7 @@
     <string name="action_subscribe">اختيار</string>
     <string name="action_restore_purchases">استعادة المشتريات</string>
     <string name="cloud_sync_title">مزامنة سحابية اختيارية</string>
-    <string name="cloud_sync_optional_desc">غير متصل بالإنترنت بنسبة 100% افتراضياً. سجل الدخول باستخدام Google فقط إذا كنت تريد نسخة احتياطية متعددة الأجهزة على Firestore.</string>
+    <string name="cloud_sync_optional_desc" formatted="false">غير متصل بالإنترنت بنسبة 100% افتراضياً. سجل الدخول باستخدام Google فقط إذا كنت تريد نسخة احتياطية متعددة الأجهزة على Firestore.</string>
     <string name="action_google_signin">تسجيل الدخول بواسطة Google</string>
     <string name="action_sign_out">تسجيل الخروج</string>
     <string name="action_sync_now">مزامنة الآن</string>

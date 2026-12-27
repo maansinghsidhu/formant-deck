@@ -39,7 +39,7 @@
     <string name="action_subscribe">Choisir</string>
     <string name="action_restore_purchases">Restaurer les achats</string>
     <string name="cloud_sync_title">Synchronisation cloud optionnelle</string>
-    <string name="cloud_sync_optional_desc">100% hors-ligne par défaut. Connectez-vous avec Google uniquement pour la sauvegarde multi-appareils sur Firestore.</string>
+    <string name="cloud_sync_optional_desc" formatted="false">100% hors-ligne par défaut. Connectez-vous avec Google uniquement pour la sauvegarde multi-appareils sur Firestore.</string>
     <string name="action_google_signin">Se connecter avec Google</string>
     <string name="action_sign_out">Se déconnecter</string>
     <string name="action_sync_now">Synchroniser</string>
