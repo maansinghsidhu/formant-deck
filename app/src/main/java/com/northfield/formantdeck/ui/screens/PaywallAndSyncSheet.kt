@@ -27,11 +27,15 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.northfield.formantdeck.BuildConfig
 import com.northfield.formantdeck.R
 import com.northfield.formantdeck.billing.AppTier
 import com.northfield.formantdeck.billing.BillingPlanType
@@ -39,7 +43,7 @@ import com.northfield.formantdeck.billing.StoreProductOffer
 import com.northfield.formantdeck.ui.FormantDeckUiState
 import com.northfield.formantdeck.ui.theme.tabular
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun PaywallAndSyncSheet(
     state: FormantDeckUiState,
@@ -61,6 +65,7 @@ fun PaywallAndSyncSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -125,29 +130,31 @@ fun PaywallAndSyncSheet(
                 onSyncNow = onSyncNow,
             )
 
-            HorizontalDivider()
+            if (BuildConfig.DEBUG) {
+                HorizontalDivider()
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.debug_pro_preview_title),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        text = stringResource(R.string.debug_pro_preview_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.debug_pro_preview_title),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Text(
+                            text = stringResource(R.string.debug_pro_preview_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = state.entitlement.isDebugPreviewActive,
+                        onCheckedChange = onToggleDebugPreview,
+                        modifier = Modifier.testTag("switch_debug_pro_preview"),
                     )
                 }
-                Switch(
-                    checked = state.entitlement.isDebugPreviewActive,
-                    onCheckedChange = onToggleDebugPreview,
-                    modifier = Modifier.testTag("switch_debug_pro_preview"),
-                )
             }
 
             TextButton(

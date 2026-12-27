@@ -2,9 +2,12 @@ package com.northfield.formantdeck.ui
 
 import android.app.Activity
 import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.northfield.formantdeck.audio.ShadowingAudioController
 import com.northfield.formantdeck.billing.AppTier
 import com.northfield.formantdeck.billing.BillingPlanType
@@ -109,32 +112,44 @@ class FormantDeckViewModel(
     private val phonemeAiCoach: PhonemeAiCoach,
     private val cloudSyncManager: CloudSyncManager,
     initialMode: DeckMode = DeckMode.ATLAS,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
 
-    private val deckMode = MutableStateFlow(initialMode)
-    private val atlasChartMode = MutableStateFlow(AtlasChartMode.VOWELS)
-    private val selectedVowel = MutableStateFlow(PhoneticCatalog.vowels.first())
+    private val deckMode = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_DECK_MODE)
+            ?.let { runCatching { DeckMode.valueOf(it) }.getOrNull() }
+            ?: initialMode,
+    )
+    private val atlasChartMode = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_ATLAS_CHART_MODE)
+            ?.let { runCatching { AtlasChartMode.valueOf(it) }.getOrNull() }
+            ?: AtlasChartMode.VOWELS,
+    )
+    private val initialRestoredVowel = savedStateHandle.get<String>(KEY_SELECTED_VOWEL_ID)
+        ?.let { id -> PhoneticCatalog.vowels.firstOrNull { it.id == id } }
+        ?: PhoneticCatalog.vowels.first()
+    private val selectedVowel = MutableStateFlow(initialRestoredVowel)
     private val selectedConsonant = MutableStateFlow(PhoneticCatalog.consonants.first())
-    private val probeF1 = MutableStateFlow(PhoneticCatalog.vowels.first().f1Hz)
-    private val probeF2 = MutableStateFlow(PhoneticCatalog.vowels.first().f2Hz)
+    private val probeF1 = MutableStateFlow(initialRestoredVowel.f1Hz)
+    private val probeF2 = MutableStateFlow(initialRestoredVowel.f2Hz)
     private val isProbeCustom = MutableStateFlow(false)
     private val pulseTick = MutableStateFlow(0)
 
-    private val languageFilter = MutableStateFlow("All")
-    private val stepIndex = MutableStateFlow(0)
+    private val languageFilter = MutableStateFlow(savedStateHandle.get<String>(KEY_LANG_FILTER) ?: "All")
+    private val stepIndex = MutableStateFlow(savedStateHandle.get<Int>(KEY_STEP_INDEX) ?: 0)
     private val currentQuestion = MutableStateFlow(
         MinimalPairScheduler.nextQuestion(PhoneticCatalog.minimalPairs, emptyMap()),
     )
     private val selectedChoiceIsA = MutableStateFlow<Boolean?>(null)
     private val lastAnswerCorrect = MutableStateFlow<Boolean?>(null)
-    private val sessionAnswered = MutableStateFlow(0)
-    private val sessionCorrect = MutableStateFlow(0)
+    private val sessionAnswered = MutableStateFlow(savedStateHandle.get<Int>(KEY_SESSION_ANSWERED) ?: 0)
+    private val sessionCorrect = MutableStateFlow(savedStateHandle.get<Int>(KEY_SESSION_CORRECT) ?: 0)
 
-    private val shadowTargetVowel = MutableStateFlow(PhoneticCatalog.vowels.first())
-    private val loopStartFraction = MutableStateFlow(0.15f)
-    private val loopEndFraction = MutableStateFlow(0.85f)
+    private val shadowTargetVowel = MutableStateFlow(initialRestoredVowel)
+    private val loopStartFraction = MutableStateFlow(savedStateHandle.get<Float>(KEY_LOOP_START) ?: 0.15f)
+    private val loopEndFraction = MutableStateFlow(savedStateHandle.get<Float>(KEY_LOOP_END) ?: 0.85f)
     private val referencePcm = MutableStateFlow(
-        synthesizeVowel(PhoneticCatalog.vowels.first()),
+        synthesizeVowel(initialRestoredVowel),
     )
     private val userPcm = MutableStateFlow<ShortArray?>(null)
     private val isEvaluatingAi = MutableStateFlow(false)
@@ -299,13 +314,31 @@ class FormantDeckViewModel(
         initialValue = FormantDeckUiState(),
     )
 
+    init {
+        viewModelScope.launch {
+            if (savedStateHandle.get<String>(KEY_SELECTED_VOWEL_ID) == null) {
+                val persistedId = preferencesRepository.getSnapshot().selectedVowelId
+                val restored = PhoneticCatalog.vowels.firstOrNull { it.id == persistedId }
+                if (restored != null && restored.id != selectedVowel.value.id) {
+                    selectedVowel.value = restored
+                    probeF1.value = restored.f1Hz
+                    probeF2.value = restored.f2Hz
+                    shadowTargetVowel.value = restored
+                    referencePcm.value = withContext(Dispatchers.Default) { synthesizeVowel(restored) }
+                }
+            }
+        }
+    }
+
     fun setDeckMode(mode: DeckMode) {
         audioController.stopPlayback()
         deckMode.value = mode
+        savedStateHandle[KEY_DECK_MODE] = mode.name
     }
 
     fun setAtlasChartMode(mode: AtlasChartMode) {
         atlasChartMode.value = mode
+        savedStateHandle[KEY_ATLAS_CHART_MODE] = mode.name
     }
 
     fun selectVowelAndPlay(vowel: IpaVowel) {
@@ -314,11 +347,12 @@ class FormantDeckViewModel(
         probeF2.value = vowel.f2Hz
         isProbeCustom.value = false
         pulseTick.value = pulseTick.value + 1
+        savedStateHandle[KEY_SELECTED_VOWEL_ID] = vowel.id
         viewModelScope.launch {
             preferencesRepository.setSelectedVowelId(vowel.id)
+            val pcm = withContext(Dispatchers.Default) { synthesizeVowel(vowel) }
+            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
         }
-        val pcm = synthesizeVowel(vowel)
-        audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
     }
 
     fun probeTrapezoid(f1Hz: Int, f2Hz: Int, playAudio: Boolean) {
@@ -329,42 +363,55 @@ class FormantDeckViewModel(
         isProbeCustom.value = true
         if (playAudio) {
             pulseTick.value = pulseTick.value + 1
-            val pcm = FormantSynthesizer.synthesizeVowelPcm(
-                f1Hz = f1Hz,
-                f2Hz = f2Hz,
-                f3Hz = nearest.f3Hz,
-                durationMs = 460,
-            )
-            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+            viewModelScope.launch {
+                val pcm = withContext(Dispatchers.Default) {
+                    FormantSynthesizer.synthesizeVowelPcm(
+                        f1Hz = f1Hz,
+                        f2Hz = f2Hz,
+                        f3Hz = nearest.f3Hz,
+                        durationMs = 460,
+                    )
+                }
+                audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+            }
         }
     }
 
     fun selectConsonantAndPlay(consonant: IpaConsonant) {
         selectedConsonant.value = consonant
         pulseTick.value = pulseTick.value + 1
-        val pcm = FormantSynthesizer.synthesizeConsonantPcm(
-            centerFreqHz = consonant.centerFreqHz,
-            bandwidthHz = consonant.bandwidthHz,
-            voiced = consonant.voiced,
-        )
-        audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        viewModelScope.launch {
+            val pcm = withContext(Dispatchers.Default) {
+                FormantSynthesizer.synthesizeConsonantPcm(
+                    centerFreqHz = consonant.centerFreqHz,
+                    bandwidthHz = consonant.bandwidthHz,
+                    voiced = consonant.voiced,
+                )
+            }
+            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        }
     }
 
     fun jumpToShadowingWithSelectedVowel() {
         val target = selectedVowel.value
         shadowTargetVowel.value = target
-        referencePcm.value = synthesizeVowel(target)
         userPcm.value = null
         lastEvaluation.value = null
         deckMode.value = DeckMode.SHADOWING
+        savedStateHandle[KEY_DECK_MODE] = DeckMode.SHADOWING.name
+        viewModelScope.launch {
+            referencePcm.value = withContext(Dispatchers.Default) { synthesizeVowel(target) }
+        }
     }
 
     fun selectShadowTargetVowel(vowel: IpaVowel) {
         audioController.stopPlayback()
         shadowTargetVowel.value = vowel
-        referencePcm.value = synthesizeVowel(vowel)
         userPcm.value = null
         lastEvaluation.value = null
+        viewModelScope.launch {
+            referencePcm.value = withContext(Dispatchers.Default) { synthesizeVowel(vowel) }
+        }
     }
 
     fun updateLoopBounds(start: Float, end: Float) {
@@ -372,6 +419,8 @@ class FormantDeckViewModel(
         val clampedEnd = end.coerceIn((clampedStart + 0.12f).coerceAtMost(1f), 1f)
         loopStartFraction.value = clampedStart
         loopEndFraction.value = clampedEnd
+        savedStateHandle[KEY_LOOP_START] = clampedStart
+        savedStateHandle[KEY_LOOP_END] = clampedEnd
     }
 
     fun setPlaybackSpeed(speed: Float) {
@@ -472,19 +521,28 @@ class FormantDeckViewModel(
 
     fun setLanguageFilter(family: String) {
         languageFilter.value = family
+        savedStateHandle[KEY_LANG_FILTER] = family
         advanceDrillQuestion(excludeCurrent = false)
     }
 
     fun playCurrentDrillTarget() {
         val q = currentQuestion.value
-        val pcm = FormantSynthesizer.synthesizeMinimalPairSide(q.pair, playA = q.targetIsA)
-        audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        viewModelScope.launch {
+            val pcm = withContext(Dispatchers.Default) {
+                FormantSynthesizer.synthesizeMinimalPairSide(q.pair, playA = q.targetIsA)
+            }
+            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        }
     }
 
     fun playDrillSide(playA: Boolean) {
         val q = currentQuestion.value
-        val pcm = FormantSynthesizer.synthesizeMinimalPairSide(q.pair, playA = playA)
-        audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        viewModelScope.launch {
+            val pcm = withContext(Dispatchers.Default) {
+                FormantSynthesizer.synthesizeMinimalPairSide(q.pair, playA = playA)
+            }
+            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        }
     }
 
     fun submitDrillChoice(choseA: Boolean) {
@@ -494,7 +552,11 @@ class FormantDeckViewModel(
         selectedChoiceIsA.value = choseA
         lastAnswerCorrect.value = isCorrect
         sessionAnswered.value = sessionAnswered.value + 1
-        if (isCorrect) sessionCorrect.value = sessionCorrect.value + 1
+        savedStateHandle[KEY_SESSION_ANSWERED] = sessionAnswered.value
+        if (isCorrect) {
+            sessionCorrect.value = sessionCorrect.value + 1
+            savedStateHandle[KEY_SESSION_CORRECT] = sessionCorrect.value
+        }
 
         viewModelScope.launch {
             val prev = uiState.value.drillStats[q.pair.id]
@@ -784,6 +846,18 @@ class FormantDeckViewModel(
         val drillStats: Map<String, PairMasteryStats>,
         val allPairs: List<MinimalPair>,
     )
+
+    companion object {
+        private const val KEY_DECK_MODE = "deck_mode"
+        private const val KEY_ATLAS_CHART_MODE = "atlas_chart_mode"
+        private const val KEY_SELECTED_VOWEL_ID = "selected_vowel_id"
+        private const val KEY_LANG_FILTER = "lang_filter"
+        private const val KEY_STEP_INDEX = "step_index"
+        private const val KEY_SESSION_ANSWERED = "session_answered"
+        private const val KEY_SESSION_CORRECT = "session_correct"
+        private const val KEY_LOOP_START = "loop_start"
+        private const val KEY_LOOP_END = "loop_end"
+    }
 }
 
 class FormantDeckViewModelFactory(
@@ -796,7 +870,7 @@ class FormantDeckViewModelFactory(
     private val initialMode: DeckMode = DeckMode.ATLAS,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         return FormantDeckViewModel(
             dao = dao,
             preferencesRepository = preferencesRepository,
@@ -805,6 +879,7 @@ class FormantDeckViewModelFactory(
             phonemeAiCoach = phonemeAiCoach,
             cloudSyncManager = cloudSyncManager,
             initialMode = initialMode,
+            savedStateHandle = extras.createSavedStateHandle(),
         ) as T
     }
 }

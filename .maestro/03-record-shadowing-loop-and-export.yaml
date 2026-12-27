@@ -1,0 +1,50 @@
+appId: com.northfield.formantdeck
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "tab_shadowing"
+- assertVisible:
+    id: "shadowing_waveform_canvas"
+- scrollUntilVisible:
+    element:
+      id: "btn_record_take"
+    direction: DOWN
+- tapOn:
+    id: "btn_record_take"
+- tapOn:
+    text: "While using the app"
+    optional: true
+- tapOn:
+    text: "Allow"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      text: "Record Take"
+    timeout: 8000
+- scrollUntilVisible:
+    element:
+      id: "btn_ai_evaluate"
+    direction: DOWN
+- tapOn:
+    id: "btn_ai_evaluate"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn: "Close"
+- scrollUntilVisible:
+    element:
+      id: "btn_ai_evaluate"
+    direction: DOWN
+- tapOn:
+    id: "btn_ai_evaluate"
+- scrollUntilVisible:
+    element:
+      id: "ai_evaluation_card"
+    direction: DOWN
+- assertVisible:
+    id: "ai_evaluation_card"
+- takeScreenshot: "03-shadowing-loop-and-export"

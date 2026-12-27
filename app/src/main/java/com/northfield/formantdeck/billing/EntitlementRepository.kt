@@ -15,6 +15,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.formantdeck.BuildConfig
 import com.northfield.formantdeck.data.PreferencesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -91,31 +92,45 @@ class PlayBillingEntitlementRepository(
     private val scope: CoroutineScope,
 ) : EntitlementRepository, PurchasesUpdatedListener {
 
-    private val livePurchased = MutableStateFlow(false)
-    private val pendingPurchase = MutableStateFlow(false)
+    private val subsPurchased = MutableStateFlow(false)
+    private val inappPurchased = MutableStateFlow(false)
+    private val pendingSubs = MutableStateFlow(false)
+    private val pendingInapp = MutableStateFlow(false)
     private val billingConnected = MutableStateFlow(false)
     private val statusMessage = MutableStateFlow<String?>(null)
     private val productDetailsMap = MutableStateFlow<Map<String, ProductDetails>>(emptyMap())
 
+    private val purchaseFlagsFlow = combine(
+        subsPurchased,
+        inappPurchased,
+        pendingSubs,
+        pendingInapp,
+    ) { subOk, inappOk, subPending, inappPending ->
+        (subOk || inappOk) to (!subOk && !inappOk && (subPending || inappPending))
+    }
+
     override val state: StateFlow<EntitlementState> = combine(
         preferencesRepository.preferencesFlow,
-        livePurchased,
-        pendingPurchase,
+        purchaseFlagsFlow,
         billingConnected,
         combine(statusMessage, productDetailsMap) { msg, details -> msg to details },
-    ) { prefs, hasLive, isPending, connected, (msg, details) ->
-        val preview = prefs.debugProPreviewEnabled
+    ) { prefs, (hasLive, isPending), connected, (msg, details) ->
+        val preview = BuildConfig.DEBUG && prefs.debugProPreviewEnabled
         val tier = if (hasLive || preview) AppTier.PRO else AppTier.FREE
         val offers = BillingPlanType.entries.map { plan ->
             val pd = details[plan.productId]
             val price = when (plan.productType) {
-                ProductType.SUBS -> pd?.subscriptionOfferDetails
-                    ?.firstOrNull()
-                    ?.pricingPhases
-                    ?.pricingPhaseList
-                    ?.firstOrNull()
-                    ?.formattedPrice
-                    ?: plan.fallbackPrice
+                ProductType.SUBS -> {
+                    val phases = pd?.subscriptionOfferDetails
+                        ?.firstOrNull()
+                        ?.pricingPhases
+                        ?.pricingPhaseList
+                    val basePhase = phases?.firstOrNull {
+                        it.recurrenceMode == ProductDetails.RecurrenceMode.INFINITE_RECURRING &&
+                            it.priceAmountMicros > 0L
+                    } ?: phases?.lastOrNull()
+                    basePhase?.formattedPrice ?: plan.fallbackPrice
+                }
                 else -> pd?.oneTimePurchaseOfferDetails?.formattedPrice ?: plan.fallbackPrice
             }
             StoreProductOffer(
@@ -179,16 +194,22 @@ class PlayBillingEntitlementRepository(
             connectBillingClient()
             return
         }
-        queryActivePurchasesForType(ProductType.SUBS)
-        queryActivePurchasesForType(ProductType.INAPP)
+        queryActivePurchasesForType(ProductType.SUBS, notifyUser = false)
+        queryActivePurchasesForType(ProductType.INAPP, notifyUser = false)
     }
 
     override fun restorePurchases() {
         statusMessage.value = "Checking Google Play purchase history..."
-        refreshPurchases()
+        if (!billingClient.isReady) {
+            connectBillingClient()
+            return
+        }
+        queryActivePurchasesForType(ProductType.SUBS, notifyUser = true)
+        queryActivePurchasesForType(ProductType.INAPP, notifyUser = true)
     }
 
     override fun setDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         scope.launch {
             preferencesRepository.setDebugProPreviewEnabled(enabled)
             statusMessage.value = if (enabled) {
@@ -206,8 +227,11 @@ class PlayBillingEntitlementRepository(
     override fun launchPurchase(activity: Activity, plan: BillingPlanType) {
         val details = productDetailsMap.value[plan.productId]
         if (!billingClient.isReady || details == null) {
-            statusMessage.value =
-                "Google Play Billing catalog unavailable offline. Use Debug Pro Preview below to test Pro tools."
+            statusMessage.value = if (BuildConfig.DEBUG) {
+                "Play Billing unavailable offline. Use Debug Pro Preview below to test Pro tools."
+            } else {
+                "Google Play Billing is unavailable offline. Check connection and retry."
+            }
             return
         }
         val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -231,7 +255,7 @@ class PlayBillingEntitlementRepository(
 
     override fun onPurchasesUpdated(billingResult: BillingResult, purchases: MutableList<Purchase>?) {
         when (billingResult.responseCode) {
-            BillingResponseCode.OK -> handlePurchases(purchases.orEmpty())
+            BillingResponseCode.OK -> handlePurchases(purchases.orEmpty(), productTypeFilter = null, notifyUser = true)
             BillingResponseCode.USER_CANCELED -> {
                 statusMessage.value = "Purchase canceled."
             }
@@ -278,26 +302,34 @@ class PlayBillingEntitlementRepository(
         }
     }
 
-    private fun queryActivePurchasesForType(productType: String) {
+    private fun queryActivePurchasesForType(productType: String, notifyUser: Boolean) {
         val params = QueryPurchasesParams.newBuilder()
             .setProductType(productType)
             .build()
         billingClient.queryPurchasesAsync(params) { billingResult, purchases ->
             if (billingResult.responseCode == BillingResponseCode.OK) {
-                handlePurchases(purchases)
+                handlePurchases(purchases, productTypeFilter = productType, notifyUser = notifyUser)
             }
         }
     }
 
-    private fun handlePurchases(purchases: List<Purchase>) {
-        val validIds = BillingPlanType.entries.map { it.productId }.toSet()
+    private fun handlePurchases(
+        purchases: List<Purchase>,
+        productTypeFilter: String?,
+        notifyUser: Boolean,
+    ) {
+        val relevantPlans = BillingPlanType.entries.filter {
+            productTypeFilter == null || it.productType == productTypeFilter
+        }
+        val validIds = relevantPlans.map { it.productId }.toSet()
         var foundPurchased = false
         var foundPending = false
         purchases.filter { it.products.any { pid -> pid in validIds } }.forEach { purchase ->
             when (purchase.purchaseState) {
                 Purchase.PurchaseState.PURCHASED -> {
-                    foundPurchased = true
-                    if (!purchase.isAcknowledged) {
+                    if (purchase.isAcknowledged) {
+                        foundPurchased = true
+                    } else {
                         acknowledge(purchase)
                     }
                 }
@@ -306,12 +338,27 @@ class PlayBillingEntitlementRepository(
                 }
             }
         }
-        if (foundPurchased) {
-            livePurchased.value = true
-            pendingPurchase.value = false
+        when (productTypeFilter) {
+            ProductType.SUBS -> {
+                subsPurchased.value = foundPurchased
+                pendingSubs.value = foundPending
+            }
+            ProductType.INAPP -> {
+                inappPurchased.value = foundPurchased
+                pendingInapp.value = foundPending
+            }
+            null -> {
+                if (foundPurchased) {
+                    inappPurchased.value = true
+                    pendingInapp.value = false
+                } else if (foundPending) {
+                    pendingInapp.value = true
+                }
+            }
+        }
+        if (foundPurchased && notifyUser) {
             statusMessage.value = "FormantDeck Pro active."
-        } else if (foundPending) {
-            pendingPurchase.value = true
+        } else if (foundPending && notifyUser) {
             statusMessage.value = "Purchase pending Play confirmation."
         }
     }
@@ -321,7 +368,23 @@ class PlayBillingEntitlementRepository(
             .setPurchaseToken(purchase.purchaseToken)
             .build()
         scope.launch(Dispatchers.IO) {
-            billingClient.acknowledgePurchase(params) { /* Acknowledged asynchronously */ }
+            billingClient.acknowledgePurchase(params) { result ->
+                if (result.responseCode == BillingResponseCode.OK) {
+                    val isSub = purchase.products.any { pid ->
+                        pid == BillingPlanType.MONTHLY.productId || pid == BillingPlanType.YEARLY.productId
+                    }
+                    if (isSub) {
+                        subsPurchased.value = true
+                        pendingSubs.value = false
+                    } else {
+                        inappPurchased.value = true
+                        pendingInapp.value = false
+                    }
+                    statusMessage.value = "FormantDeck Pro active."
+                } else {
+                    statusMessage.value = "Awaiting Play purchase acknowledgement (${result.debugMessage})."
+                }
+            }
         }
     }
 }

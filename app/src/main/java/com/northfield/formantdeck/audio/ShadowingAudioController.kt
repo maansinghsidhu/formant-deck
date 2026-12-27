@@ -94,26 +94,30 @@ class ShadowingAudioController(
         if (_isRecording.value) return
         recordingJob = scope.launch(Dispatchers.IO) {
             _isRecording.value = true
-            var usedMic = false
-            val captured = if (hasRecordAudioPermission()) {
-                captureMicPcm(durationMs)?.also { usedMic = true }
-            } else {
-                null
-            }
-            val finalPcm = captured ?: run {
-                // Deterministic acoustic practice capture when mic permission or hardware input is unavailable.
-                delay(450L)
-                FormantSynthesizer.synthesizeVowelPcm(
-                    f1Hz = (fallbackF1Hz + 24).coerceIn(240, 840),
-                    f2Hz = (fallbackF2Hz - 65).coerceIn(680, 2400),
-                    f3Hz = fallbackF3Hz,
-                    durationMs = 560,
-                    f0Hz = 152.0,
-                )
-            }
-            _isRecording.value = false
-            withContext(Dispatchers.Main) {
-                onCaptured(finalPcm, usedMic)
+            try {
+                var usedMic = false
+                val captured = if (hasRecordAudioPermission()) {
+                    captureMicPcm(durationMs)?.also { usedMic = true }
+                } else {
+                    null
+                }
+                val finalPcm = captured ?: run {
+                    // Deterministic acoustic practice capture when mic permission or hardware input is unavailable.
+                    delay(450L)
+                    FormantSynthesizer.synthesizeVowelPcm(
+                        f1Hz = (fallbackF1Hz + 24).coerceIn(240, 840),
+                        f2Hz = (fallbackF2Hz - 65).coerceIn(680, 2400),
+                        f3Hz = fallbackF3Hz,
+                        durationMs = 560,
+                        f0Hz = 152.0,
+                    )
+                }
+                _isRecording.value = false
+                withContext(Dispatchers.Main) {
+                    onCaptured(finalPcm, usedMic)
+                }
+            } finally {
+                _isRecording.value = false
             }
         }
     }
@@ -219,8 +223,9 @@ class ShadowingAudioController(
             var offset = 0
             while (offset < slice.size && kotlinx.coroutines.currentCoroutineContext().isActive) {
                 val count = minOf(chunkSize, slice.size - offset)
-                track.write(slice, offset, count)
-                offset += count
+                val written = track.write(slice, offset, count)
+                if (written <= 0) break
+                offset += written
                 val frac = offset.toFloat() / slice.size.toFloat()
                 _playbackProgress.value = loopStartFraction + (loopEndFraction - loopStartFraction) * frac
             }
@@ -272,7 +277,7 @@ class ShadowingAudioController(
         var readTotal = 0
         return try {
             recorder.startRecording()
-            while (readTotal < totalTarget) {
+            while (readTotal < totalTarget && _isRecording.value) {
                 val read = recorder.read(buffer, readTotal, minOf(1024, totalTarget - readTotal))
                 if (read <= 0) break
                 readTotal += read
