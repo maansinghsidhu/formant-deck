@@ -259,6 +259,14 @@ class ShadowingAudioController(
             return null
         }
 
+        return readPcmFromRecorder(recorder, durationMs, sampleRate)
+    }
+
+    private fun readPcmFromRecorder(
+        recorder: AudioRecord,
+        durationMs: Int,
+        sampleRate: Int,
+    ): ShortArray? {
         val totalTarget = ((durationMs / 1000.0) * sampleRate).roundToInt().coerceAtLeast(sampleRate / 2)
         val buffer = ShortArray(totalTarget)
         var readTotal = 0
