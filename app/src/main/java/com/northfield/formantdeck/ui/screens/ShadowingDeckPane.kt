@@ -138,6 +138,7 @@ fun ShadowingDeckPane(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LoopControlsCard(
     state: FormantDeckUiState,
