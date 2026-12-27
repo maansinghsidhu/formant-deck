@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -139,21 +140,21 @@ class AcousticDeckUiTest {
         }
 
         composeRule.onNodeWithTag("vowel_trapezoid_canvas").assertIsDisplayed()
-        composeRule.onNodeWithTag("selected_vowel_title").assertIsDisplayed()
+        composeRule.onNodeWithTag("selected_vowel_title").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("tab_ear_drill").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("btn_choice_a").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("btn_choice_a").performScrollTo().assertIsDisplayed().performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("drill_feedback_banner").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_next_drill").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("drill_feedback_banner").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_next_drill").performScrollTo().assertIsDisplayed().performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tab_shadowing").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("shadowing_waveform_canvas").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_ai_evaluate").performClick()
+        composeRule.onNodeWithTag("btn_ai_evaluate").performScrollTo().performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("switch_debug_pro_preview").assertIsDisplayed()
+        composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().assertIsDisplayed()
     }
 }

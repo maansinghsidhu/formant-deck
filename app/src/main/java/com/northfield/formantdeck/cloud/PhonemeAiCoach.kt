@@ -65,8 +65,9 @@ class PhonemeAiCoach(private val context: Context) {
                 You are an acoustic phonetics coach evaluating a user's shadowed pronunciation clip.
                 Target IPA vowel: /${targetVowel.symbol}/ (${targetVowel.name})
                 Example word: "${targetVowel.exampleWord}" (${targetVowel.exampleIpa}).
-                Target formants: F1=${targetVowel.f1Hz} Hz, F2=${targetVowel.f2Hz} Hz, Rounded=${targetVowel.rounded}.
-                Local acoustic estimate from waveform: F1=$localF1 Hz, F2=$localF2 Hz.
+                Target F1=${targetVowel.f1Hz} Hz, F2=${targetVowel.f2Hz} Hz,
+                Rounded=${targetVowel.rounded}.
+                Local estimate: F1=$localF1 Hz, F2=$localF2 Hz.
                 Return ONLY a valid JSON object with exact keys:
                 accuracyScore (int 0..100), estimatedF1Hz (int), estimatedF2Hz (int),
                 tongueHeightAdvice (string), tongueBacknessAdvice (string),
@@ -88,10 +89,18 @@ class PhonemeAiCoach(private val context: Context) {
                     accuracyScore = parsed.accuracyScore.coerceIn(1, 100),
                     estimatedF1Hz = parsed.estimatedF1Hz.coerceIn(200, 1000),
                     estimatedF2Hz = parsed.estimatedF2Hz.coerceIn(500, 2800),
-                    tongueHeightAdvice = parsed.tongueHeightAdvice.ifBlank { localFallback.tongueHeightAdvice },
-                    tongueBacknessAdvice = parsed.tongueBacknessAdvice.ifBlank { localFallback.tongueBacknessAdvice },
-                    lipRoundingAdvice = parsed.lipRoundingAdvice.ifBlank { localFallback.lipRoundingAdvice },
-                    voicingAdvice = parsed.voicingAdvice.ifBlank { localFallback.voicingAdvice },
+                    tongueHeightAdvice = parsed.tongueHeightAdvice.ifBlank {
+                        localFallback.tongueHeightAdvice
+                    },
+                    tongueBacknessAdvice = parsed.tongueBacknessAdvice.ifBlank {
+                        localFallback.tongueBacknessAdvice
+                    },
+                    lipRoundingAdvice = parsed.lipRoundingAdvice.ifBlank {
+                        localFallback.lipRoundingAdvice
+                    },
+                    voicingAdvice = parsed.voicingAdvice.ifBlank {
+                        localFallback.voicingAdvice
+                    },
                     summary = parsed.summary.ifBlank { localFallback.summary },
                     isCloudAi = true,
                 )

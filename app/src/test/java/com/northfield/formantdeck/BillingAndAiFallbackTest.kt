@@ -14,6 +14,7 @@ import com.northfield.formantdeck.data.ThemeMode
 import com.northfield.formantdeck.domain.DrillCsvRow
 import com.northfield.formantdeck.domain.FormantSynthesizer
 import com.northfield.formantdeck.domain.PhoneticCatalog
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -59,10 +60,12 @@ class BillingAndAiFallbackTest {
     }
 
     @Test
-    fun roomDatabaseAndPdfReportGeneratorWorkOffline() = runTest {
+    fun roomDatabaseAndPdfReportGeneratorWorkOffline() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val db = Room.inMemoryDatabaseBuilder(context, FormantDatabase::class.java)
             .allowMainThreadQueries()
+            .setTransactionExecutor { it.run() }
+            .setQueryExecutor { it.run() }
             .build()
         try {
             val dao = db.formantDao()

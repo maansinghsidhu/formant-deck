@@ -7,6 +7,7 @@ import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 object FormantSynthesizer {
@@ -45,11 +46,11 @@ object FormantSynthesizer {
             phase += instF0 / sampleRate
             if (phase >= 1.0) phase -= 1.0
 
-            // Rich glottal-like harmonic impulse (sum of first 14 harmonics with 1/n roll-off)
+            // Rich glottal-like harmonic impulse covering F1, F2, and F3 bands
             var source = 0.0
-            for (h in 1..14) {
+            for (h in 1..40) {
                 if (instF0 * h < sampleRate * 0.45) {
-                    source += sin(TWO_PI * phase * h) / (h.toDouble())
+                    source += sin(TWO_PI * phase * h) / sqrt(h.toDouble())
                 }
             }
 
@@ -195,11 +196,16 @@ object FormantSynthesizer {
             freq += 20
         }
 
+        // Apply first-difference pre-emphasis (+6 dB/oct) so F1 skirt does not mask F2 peak.
+        val preEmph = DoubleArray(sliceSize) { i ->
+            if (i == 0) window[0] else window[i] - 0.94 * window[i - 1]
+        }
+
         var bestF2 = 1500
         var bestF2Power = -1.0
         var f2Freq = 700
         while (f2Freq <= 2400) {
-            val p = goertzelPower(window, f2Freq.toDouble(), sampleRate)
+            val p = goertzelPower(preEmph, f2Freq.toDouble(), sampleRate)
             if (p > bestF2Power) {
                 bestF2Power = p
                 bestF2 = f2Freq

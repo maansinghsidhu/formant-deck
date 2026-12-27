@@ -78,7 +78,7 @@ fun VowelTrapezoidCanvas(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(276.dp)
+            .height(224.dp)
             .clip(RoundedCornerShape(20.dp))
             .background(surfaceBg)
             .border(1.dp, gridColor, RoundedCornerShape(20.dp))

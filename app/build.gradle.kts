@@ -112,7 +112,12 @@ android {
         abortOnError = true
         warningsAsErrors = false
         checkReleaseBuilds = false
-        disable += listOf("MissingTranslation", "ExtraTranslation", "GradleDependency", "NewerVersionAvailable")
+        disable += listOf(
+            "MissingTranslation",
+            "ExtraTranslation",
+            "GradleDependency",
+            "NewerVersionAvailable",
+        )
     }
 }
 
@@ -127,13 +132,18 @@ detekt {
 }
 
 spotless {
+    val ktlintOverrides = mapOf(
+        "max_line_length" to "120",
+        "ktlint_standard_function-naming" to "disabled",
+        "ktlint_standard_no-wildcard-imports" to "disabled",
+    )
     kotlin {
         target("src/**/*.kt")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(ktlintOverrides)
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(ktlintOverrides)
     }
 }
 
