@@ -47,9 +47,7 @@ class CloudSyncManager(
             _state.value = CloudSyncState(isFirebaseConfigured = false)
             return
         }
-        val auth = runCatching {
-            FirebaseAuth.getInstance().apply { tenantId = BuildConfig.FIREBASE_TENANT_ID }
-        }.getOrNull()
+        val auth = runCatching { tenantAuth() }.getOrNull()
         val user = auth?.currentUser
         _state.value = _state.value.copy(
             isFirebaseConfigured = true,
@@ -94,9 +92,7 @@ class CloudSyncManager(
             ) {
                 val googleCred = GoogleIdTokenCredential.createFrom(credential.data)
                 val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-                val auth = FirebaseAuth.getInstance().apply {
-                    tenantId = BuildConfig.FIREBASE_TENANT_ID
-                }
+                val auth = tenantAuth()
                 val authResult = auth.signInWithCredential(firebaseCred).await()
                 _state.value = _state.value.copy(
                     signedInEmail = authResult.user?.email,
@@ -113,7 +109,7 @@ class CloudSyncManager(
 
     fun signOut() {
         runCatching {
-            FirebaseAuth.getInstance().apply { tenantId = BuildConfig.FIREBASE_TENANT_ID }.signOut()
+            tenantAuth().signOut()
         }
         _state.value = _state.value.copy(
             signedInEmail = null,
@@ -125,7 +121,7 @@ class CloudSyncManager(
     suspend fun syncNow() = withContext(Dispatchers.IO) {
         val configured = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
         val auth = if (configured) {
-            runCatching { FirebaseAuth.getInstance().apply { tenantId = BuildConfig.FIREBASE_TENANT_ID } }.getOrNull()
+            runCatching { tenantAuth() }.getOrNull()
         } else {
             null
         }
@@ -157,6 +153,12 @@ class CloudSyncManager(
                 isSyncing = false,
                 statusMessage = "Sync skipped: ${err.localizedMessage ?: "network unavailable"}",
             )
+        }
+    }
+
+    private fun tenantAuth(): FirebaseAuth {
+        return FirebaseAuth.getInstance().apply {
+            setTenantId(BuildConfig.FIREBASE_TENANT_ID)
         }
     }
 
