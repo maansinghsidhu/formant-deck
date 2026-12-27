@@ -69,7 +69,7 @@ android {
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
+                "proguard-rules.pro"
             )
             ndk {
                 debugSymbolLevel = "FULL"
@@ -116,7 +116,7 @@ android {
             "MissingTranslation",
             "ExtraTranslation",
             "GradleDependency",
-            "NewerVersionAvailable",
+            "NewerVersionAvailable"
         )
     }
 }
@@ -141,6 +141,8 @@ spotless {
         "ktlint_standard_class-signature" to "disabled",
         "ktlint_standard_function-signature" to "disabled",
         "ktlint_standard_multiline-expression-wrapping" to "disabled",
+        "ktlint_standard_trailing-comma-on-call-site" to "disabled",
+        "ktlint_standard_trailing-comma-on-declaration-site" to "disabled"
     )
     kotlin {
         target("src/**/*.kt")
