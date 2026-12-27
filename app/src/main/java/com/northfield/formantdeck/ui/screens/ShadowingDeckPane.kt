@@ -3,8 +3,12 @@ package com.northfield.formantdeck.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -39,6 +43,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.northfield.formantdeck.R
@@ -132,6 +138,7 @@ fun ShadowingDeckPane(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LoopControlsCard(
     state: FormantDeckUiState,
@@ -173,9 +180,10 @@ private fun LoopControlsCard(
                 )
             }
 
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 speedOptions.forEach { opt ->
                     FilterChip(
@@ -187,7 +195,7 @@ private fun LoopControlsCard(
                                 style = MaterialTheme.typography.labelMedium.tabular(),
                             )
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                     )
                 }
             }
@@ -196,7 +204,17 @@ private fun LoopControlsCard(
                 value = state.loopStartFraction,
                 onValueChange = { onUpdateLoopBounds(it, state.loopEndFraction) },
                 valueRange = 0f..0.75f,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { contentDescription = "Loop start A point" },
+            )
+            Slider(
+                value = state.loopEndFraction,
+                onValueChange = { onUpdateLoopBounds(state.loopStartFraction, it) },
+                valueRange = 0.25f..1f,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { contentDescription = "Loop end B point" },
             )
 
             Row(
@@ -312,6 +330,7 @@ private fun AiEvaluationCard(eval: ArticulatoryEvaluation) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ExportActionsCard(
     onExportCsv: () -> Unit,
@@ -332,14 +351,17 @@ private fun ExportActionsCard(
                 text = stringResource(R.string.export_studio_title),
                 style = MaterialTheme.typography.titleSmall,
             )
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                val buttonPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
                 OutlinedButton(
                     onClick = onExportCsv,
+                    contentPadding = buttonPadding,
                     modifier = Modifier
-                        .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
                         .testTag("btn_shadow_export_csv"),
                 ) {
                     Icon(Icons.Rounded.Share, contentDescription = null)
@@ -348,16 +370,18 @@ private fun ExportActionsCard(
                 }
                 OutlinedButton(
                     onClick = onExportAnki,
+                    contentPadding = buttonPadding,
                     modifier = Modifier
-                        .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
                         .testTag("btn_shadow_export_anki"),
                 ) {
                     Text("Anki")
                 }
                 OutlinedButton(
                     onClick = onExportPdf,
+                    contentPadding = buttonPadding,
                     modifier = Modifier
-                        .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
                         .testTag("btn_shadow_export_pdf"),
                 ) {
                     Icon(Icons.Rounded.PictureAsPdf, contentDescription = null)

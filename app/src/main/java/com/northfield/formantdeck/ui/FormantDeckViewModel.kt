@@ -2,9 +2,12 @@ package com.northfield.formantdeck.ui
 
 import android.app.Activity
 import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.northfield.formantdeck.audio.ShadowingAudioController
 import com.northfield.formantdeck.billing.AppTier
 import com.northfield.formantdeck.billing.BillingPlanType
@@ -108,33 +111,44 @@ class FormantDeckViewModel(
     private val audioController: ShadowingAudioController,
     private val phonemeAiCoach: PhonemeAiCoach,
     private val cloudSyncManager: CloudSyncManager,
-    initialMode: DeckMode = DeckMode.ATLAS,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
 
-    private val deckMode = MutableStateFlow(initialMode)
-    private val atlasChartMode = MutableStateFlow(AtlasChartMode.VOWELS)
-    private val selectedVowel = MutableStateFlow(PhoneticCatalog.vowels.first())
+    private val deckMode = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_DECK_MODE)
+            ?.let { runCatching { DeckMode.valueOf(it) }.getOrNull() }
+            ?: DeckMode.ATLAS,
+    )
+    private val atlasChartMode = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_ATLAS_CHART_MODE)
+            ?.let { runCatching { AtlasChartMode.valueOf(it) }.getOrNull() }
+            ?: AtlasChartMode.VOWELS,
+    )
+    private val initialRestoredVowel = savedStateHandle.get<String>(KEY_SELECTED_VOWEL_ID)
+        ?.let { id -> PhoneticCatalog.vowels.firstOrNull { it.id == id } }
+        ?: PhoneticCatalog.vowels.first()
+    private val selectedVowel = MutableStateFlow(initialRestoredVowel)
     private val selectedConsonant = MutableStateFlow(PhoneticCatalog.consonants.first())
-    private val probeF1 = MutableStateFlow(PhoneticCatalog.vowels.first().f1Hz)
-    private val probeF2 = MutableStateFlow(PhoneticCatalog.vowels.first().f2Hz)
+    private val probeF1 = MutableStateFlow(initialRestoredVowel.f1Hz)
+    private val probeF2 = MutableStateFlow(initialRestoredVowel.f2Hz)
     private val isProbeCustom = MutableStateFlow(false)
     private val pulseTick = MutableStateFlow(0)
 
-    private val languageFilter = MutableStateFlow("All")
-    private val stepIndex = MutableStateFlow(0)
+    private val languageFilter = MutableStateFlow(savedStateHandle.get<String>(KEY_LANG_FILTER) ?: "All")
+    private val stepIndex = MutableStateFlow(savedStateHandle.get<Int>(KEY_STEP_INDEX) ?: 0)
     private val currentQuestion = MutableStateFlow(
         MinimalPairScheduler.nextQuestion(PhoneticCatalog.minimalPairs, emptyMap()),
     )
     private val selectedChoiceIsA = MutableStateFlow<Boolean?>(null)
     private val lastAnswerCorrect = MutableStateFlow<Boolean?>(null)
-    private val sessionAnswered = MutableStateFlow(0)
-    private val sessionCorrect = MutableStateFlow(0)
+    private val sessionAnswered = MutableStateFlow(savedStateHandle.get<Int>(KEY_SESSION_ANSWERED) ?: 0)
+    private val sessionCorrect = MutableStateFlow(savedStateHandle.get<Int>(KEY_SESSION_CORRECT) ?: 0)
 
-    private val shadowTargetVowel = MutableStateFlow(PhoneticCatalog.vowels.first())
-    private val loopStartFraction = MutableStateFlow(0.15f)
-    private val loopEndFraction = MutableStateFlow(0.85f)
+    private val shadowTargetVowel = MutableStateFlow(initialRestoredVowel)
+    private val loopStartFraction = MutableStateFlow(savedStateHandle.get<Float>(KEY_LOOP_START) ?: 0.15f)
+    private val loopEndFraction = MutableStateFlow(savedStateHandle.get<Float>(KEY_LOOP_END) ?: 0.85f)
     private val referencePcm = MutableStateFlow(
-        synthesizeVowel(PhoneticCatalog.vowels.first()),
+        synthesizeVowel(initialRestoredVowel),
     )
     private val userPcm = MutableStateFlow<ShortArray?>(null)
     private val isEvaluatingAi = MutableStateFlow(false)
@@ -148,39 +162,8 @@ class FormantDeckViewModel(
     private val drillStatsFlow = combine(
         dao.observeDrillProgress(),
         dao.observeCustomMinimalPairs(),
-    ) { progress, custom ->
-        val statsMap = progress.associate {
-            it.pairId to PairMasteryStats(
-                pairId = it.pairId,
-                attempts = it.attempts,
-                correct = it.correct,
-                streak = it.streak,
-                lastReviewedAtMs = it.lastReviewedAtMs,
-            )
-        }
-        val mergedPairs = PhoneticCatalog.minimalPairs + custom.map { entity ->
-            MinimalPair(
-                id = entity.id,
-                languageFamily = entity.languageFamily,
-                contrastLabel = entity.contrastLabel,
-                phonemeA = entity.phonemeA,
-                phonemeB = entity.phonemeB,
-                wordA = entity.wordA,
-                ipaA = entity.ipaA,
-                wordB = entity.wordB,
-                ipaB = entity.ipaB,
-                contrastNote = entity.contrastNote,
-                isVowelPair = entity.isVowelPair,
-                f1A = entity.f1A,
-                f2A = entity.f2A,
-                f3A = entity.f3A,
-                f1B = entity.f1B,
-                f2B = entity.f2B,
-                f3B = entity.f3B,
-            )
-        }
-        statsMap to mergedPairs
-    }
+        ::buildDrillStatsAndPairs,
+    )
 
     private val coreAtlasFlow = combine(
         deckMode,
@@ -256,56 +239,38 @@ class FormantDeckViewModel(
         drillUiFlow,
         shadowUiFlow,
         modalFlow,
-    ) { infra, atlas, drill, shadow, modal ->
-        FormantDeckUiState(
-            deckMode = atlas.deckMode,
-            atlasChartMode = atlas.atlasChartMode,
-            preferences = infra.prefs,
-            entitlement = infra.entitlement,
-            cloudSync = infra.cloudSync,
-            selectedVowel = atlas.selectedVowel,
-            selectedConsonant = atlas.selectedConsonant,
-            probeF1Hz = atlas.probeF1Hz,
-            probeF2Hz = atlas.probeF2Hz,
-            isProbeCustom = atlas.isProbeCustom,
-            pulseTick = atlas.pulseTick,
-            languageFilter = drill.languageFilter,
-            allPairs = infra.allPairs,
-            drillStats = infra.drillStats,
-            currentQuestion = drill.question,
-            selectedChoiceIsA = drill.selectedChoiceIsA,
-            lastAnswerCorrect = drill.lastAnswerCorrect,
-            sessionAnswered = drill.sessionAnswered,
-            sessionCorrect = drill.sessionCorrect,
-            shadowTargetVowel = shadow.target,
-            loopStartFraction = shadow.loopStart,
-            loopEndFraction = shadow.loopEnd,
-            referenceEnvelope = shadow.refEnvelope,
-            userEnvelope = shadow.userEnvelope,
-            isPlayingAudio = shadow.isPlaying,
-            isRecordingAudio = shadow.isRecording,
-            playbackProgress = shadow.progress,
-            isEvaluatingAi = shadow.isEvaluatingAi,
-            lastEvaluation = shadow.evaluation,
-            savedTakes = shadow.takes,
-            showPaywallSheet = modal.showPaywall,
-            showSettingsSheet = modal.showSettings,
-            showAddPairDialog = modal.showAddPair,
-            snackbarMessage = modal.snackbar ?: infra.entitlement.statusMessage,
-        )
-    }.stateIn(
+        ::assembleUiState,
+    ).stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000L),
         initialValue = FormantDeckUiState(),
     )
 
+    init {
+        viewModelScope.launch {
+            if (savedStateHandle.get<String>(KEY_SELECTED_VOWEL_ID) == null) {
+                val persistedId = preferencesRepository.getSnapshot().selectedVowelId
+                val restored = PhoneticCatalog.vowels.firstOrNull { it.id == persistedId }
+                if (restored != null && restored.id != selectedVowel.value.id) {
+                    selectedVowel.value = restored
+                    probeF1.value = restored.f1Hz
+                    probeF2.value = restored.f2Hz
+                    shadowTargetVowel.value = restored
+                    referencePcm.value = withContext(Dispatchers.Default) { synthesizeVowel(restored) }
+                }
+            }
+        }
+    }
+
     fun setDeckMode(mode: DeckMode) {
         audioController.stopPlayback()
         deckMode.value = mode
+        savedStateHandle[KEY_DECK_MODE] = mode.name
     }
 
     fun setAtlasChartMode(mode: AtlasChartMode) {
         atlasChartMode.value = mode
+        savedStateHandle[KEY_ATLAS_CHART_MODE] = mode.name
     }
 
     fun selectVowelAndPlay(vowel: IpaVowel) {
@@ -314,11 +279,12 @@ class FormantDeckViewModel(
         probeF2.value = vowel.f2Hz
         isProbeCustom.value = false
         pulseTick.value = pulseTick.value + 1
+        savedStateHandle[KEY_SELECTED_VOWEL_ID] = vowel.id
         viewModelScope.launch {
             preferencesRepository.setSelectedVowelId(vowel.id)
+            val pcm = withContext(Dispatchers.Default) { synthesizeVowel(vowel) }
+            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
         }
-        val pcm = synthesizeVowel(vowel)
-        audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
     }
 
     fun probeTrapezoid(f1Hz: Int, f2Hz: Int, playAudio: Boolean) {
@@ -329,42 +295,55 @@ class FormantDeckViewModel(
         isProbeCustom.value = true
         if (playAudio) {
             pulseTick.value = pulseTick.value + 1
-            val pcm = FormantSynthesizer.synthesizeVowelPcm(
-                f1Hz = f1Hz,
-                f2Hz = f2Hz,
-                f3Hz = nearest.f3Hz,
-                durationMs = 460,
-            )
-            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+            viewModelScope.launch {
+                val pcm = withContext(Dispatchers.Default) {
+                    FormantSynthesizer.synthesizeVowelPcm(
+                        f1Hz = f1Hz,
+                        f2Hz = f2Hz,
+                        f3Hz = nearest.f3Hz,
+                        durationMs = 460,
+                    )
+                }
+                audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+            }
         }
     }
 
     fun selectConsonantAndPlay(consonant: IpaConsonant) {
         selectedConsonant.value = consonant
         pulseTick.value = pulseTick.value + 1
-        val pcm = FormantSynthesizer.synthesizeConsonantPcm(
-            centerFreqHz = consonant.centerFreqHz,
-            bandwidthHz = consonant.bandwidthHz,
-            voiced = consonant.voiced,
-        )
-        audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        viewModelScope.launch {
+            val pcm = withContext(Dispatchers.Default) {
+                FormantSynthesizer.synthesizeConsonantPcm(
+                    centerFreqHz = consonant.centerFreqHz,
+                    bandwidthHz = consonant.bandwidthHz,
+                    voiced = consonant.voiced,
+                )
+            }
+            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        }
     }
 
     fun jumpToShadowingWithSelectedVowel() {
         val target = selectedVowel.value
         shadowTargetVowel.value = target
-        referencePcm.value = synthesizeVowel(target)
         userPcm.value = null
         lastEvaluation.value = null
         deckMode.value = DeckMode.SHADOWING
+        savedStateHandle[KEY_DECK_MODE] = DeckMode.SHADOWING.name
+        viewModelScope.launch {
+            referencePcm.value = withContext(Dispatchers.Default) { synthesizeVowel(target) }
+        }
     }
 
     fun selectShadowTargetVowel(vowel: IpaVowel) {
         audioController.stopPlayback()
         shadowTargetVowel.value = vowel
-        referencePcm.value = synthesizeVowel(vowel)
         userPcm.value = null
         lastEvaluation.value = null
+        viewModelScope.launch {
+            referencePcm.value = withContext(Dispatchers.Default) { synthesizeVowel(vowel) }
+        }
     }
 
     fun updateLoopBounds(start: Float, end: Float) {
@@ -372,6 +351,8 @@ class FormantDeckViewModel(
         val clampedEnd = end.coerceIn((clampedStart + 0.12f).coerceAtMost(1f), 1f)
         loopStartFraction.value = clampedStart
         loopEndFraction.value = clampedEnd
+        savedStateHandle[KEY_LOOP_START] = clampedStart
+        savedStateHandle[KEY_LOOP_END] = clampedEnd
     }
 
     fun setPlaybackSpeed(speed: Float) {
@@ -472,19 +453,28 @@ class FormantDeckViewModel(
 
     fun setLanguageFilter(family: String) {
         languageFilter.value = family
+        savedStateHandle[KEY_LANG_FILTER] = family
         advanceDrillQuestion(excludeCurrent = false)
     }
 
     fun playCurrentDrillTarget() {
         val q = currentQuestion.value
-        val pcm = FormantSynthesizer.synthesizeMinimalPairSide(q.pair, playA = q.targetIsA)
-        audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        viewModelScope.launch {
+            val pcm = withContext(Dispatchers.Default) {
+                FormantSynthesizer.synthesizeMinimalPairSide(q.pair, playA = q.targetIsA)
+            }
+            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        }
     }
 
     fun playDrillSide(playA: Boolean) {
         val q = currentQuestion.value
-        val pcm = FormantSynthesizer.synthesizeMinimalPairSide(q.pair, playA = playA)
-        audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        viewModelScope.launch {
+            val pcm = withContext(Dispatchers.Default) {
+                FormantSynthesizer.synthesizeMinimalPairSide(q.pair, playA = playA)
+            }
+            audioController.playOnce(pcm, uiState.value.preferences.playbackSpeed)
+        }
     }
 
     fun submitDrillChoice(choseA: Boolean) {
@@ -494,7 +484,11 @@ class FormantDeckViewModel(
         selectedChoiceIsA.value = choseA
         lastAnswerCorrect.value = isCorrect
         sessionAnswered.value = sessionAnswered.value + 1
-        if (isCorrect) sessionCorrect.value = sessionCorrect.value + 1
+        savedStateHandle[KEY_SESSION_ANSWERED] = sessionAnswered.value
+        if (isCorrect) {
+            sessionCorrect.value = sessionCorrect.value + 1
+            savedStateHandle[KEY_SESSION_CORRECT] = sessionCorrect.value
+        }
 
         viewModelScope.launch {
             val prev = uiState.value.drillStats[q.pair.id]
@@ -547,55 +541,18 @@ class FormantDeckViewModel(
             return
         }
         viewModelScope.launch {
-            val entity = CustomMinimalPairEntity(
-                id = "custom_${UUID.randomUUID().toString().take(8)}",
-                languageFamily = languageFamily.trim().ifBlank { "Custom" }.take(40),
-                contrastLabel = contrastLabel.trim().ifBlank { "Custom Contrast" }.take(80),
-                phonemeA = ipaA.trim().ifBlank { "a" }.take(12),
-                phonemeB = ipaB.trim().ifBlank { "ɑ" }.take(12),
-                wordA = cleanA.take(64),
-                ipaA = ipaA.trim().ifBlank { "/$cleanA/" }.take(32),
-                wordB = cleanB.take(64),
-                ipaB = ipaB.trim().ifBlank { "/$cleanB/" }.take(32),
-                contrastNote = "User-created minimal pair contrast.",
-                isVowelPair = true,
-                f1A = 390,
-                f2A = 2050,
-                f3A = 2650,
-                f1B = 640,
-                f2B = 1320,
-                f3B = 2480,
+            dao.upsertCustomMinimalPairs(
+                listOf(buildCustomPairEntity(languageFamily, contrastLabel, cleanA, ipaA, cleanB, ipaB)),
             )
-            dao.upsertCustomMinimalPairs(listOf(entity))
             showAddPairDialog.value = false
             snackbarMessage.value = "Added custom pair: $cleanA vs $cleanB"
         }
     }
 
-    fun buildDrillCsv(): String {
-        val state = uiState.value
-        val rows = state.allPairs.map { pair ->
-            val stat = state.drillStats[pair.id]
-            DrillCsvRow(
-                pairId = pair.id,
-                languageFamily = pair.languageFamily,
-                contrast = pair.contrastLabel,
-                ipaA = pair.ipaA,
-                ipaB = pair.ipaB,
-                attempts = stat?.attempts ?: 0,
-                correct = stat?.correct ?: 0,
-                accuracyPercent = stat?.accuracyPercent ?: 0,
-                streak = stat?.streak ?: 0,
-            )
-        }
-        return ExportCodec.exportDrillCsv(rows)
-    }
+    fun buildDrillCsv(): String = ExportCodec.exportDrillCsv(buildDrillExportRows(uiState.value))
 
     suspend fun writeCsvExportFile(context: Context): File = withContext(Dispatchers.IO) {
-        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val file = File(dir, "formantdeck-drills.csv")
-        file.writeText(buildDrillCsv(), Charsets.UTF_8)
-        file
+        writeCacheExportFile(context, "formantdeck-drills.csv", buildDrillCsv())
     }
 
     suspend fun writeAnkiExportFile(context: Context): File? = withContext(Dispatchers.IO) {
@@ -603,14 +560,8 @@ class FormantDeckViewModel(
             showPaywallSheet.value = true
             return@withContext null
         }
-        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val file = File(dir, "formantdeck-anki-deck.json")
-        val content = ExportCodec.exportAnkiJson(
-            pairs = uiState.value.allPairs,
-            exportedAtMs = System.currentTimeMillis(),
-        )
-        file.writeText(content, Charsets.UTF_8)
-        file
+        val json = ExportCodec.exportAnkiJson(uiState.value.allPairs, System.currentTimeMillis())
+        writeCacheExportFile(context, "formantdeck-anki-deck.json", json)
     }
 
     suspend fun writePdfExportFile(context: Context): File? = withContext(Dispatchers.IO) {
@@ -619,48 +570,13 @@ class FormantDeckViewModel(
             return@withContext null
         }
         val state = uiState.value
-        val rows = state.allPairs.map { pair ->
-            val stat = state.drillStats[pair.id]
-            DrillCsvRow(
-                pairId = pair.id,
-                languageFamily = pair.languageFamily,
-                contrast = pair.contrastLabel,
-                ipaA = pair.ipaA,
-                ipaB = pair.ipaB,
-                attempts = stat?.attempts ?: 0,
-                correct = stat?.correct ?: 0,
-                accuracyPercent = stat?.accuracyPercent ?: 0,
-                streak = stat?.streak ?: 0,
-            )
-        }
-        PdfReportGenerator.generateProgressSheet(context, rows, state.savedTakes.size)
+        PdfReportGenerator.generateProgressSheet(context, buildDrillExportRows(state), state.savedTakes.size)
     }
 
     fun importAnkiJson(rawJson: String) {
-        val parsed = ExportCodec.importAnkiJson(rawJson)
-        parsed.onSuccess { pairs ->
+        ExportCodec.importAnkiJson(rawJson).onSuccess { pairs ->
             viewModelScope.launch {
-                val entities = pairs.map { pair ->
-                    CustomMinimalPairEntity(
-                        id = pair.id.ifBlank { "imp_${UUID.randomUUID().toString().take(8)}" },
-                        languageFamily = pair.languageFamily,
-                        contrastLabel = pair.contrastLabel,
-                        phonemeA = pair.phonemeA,
-                        phonemeB = pair.phonemeB,
-                        wordA = pair.wordA,
-                        ipaA = pair.ipaA,
-                        wordB = pair.wordB,
-                        ipaB = pair.ipaB,
-                        contrastNote = pair.contrastNote,
-                        isVowelPair = pair.isVowelPair,
-                        f1A = pair.f1A,
-                        f2A = pair.f2A,
-                        f3A = pair.f3A,
-                        f1B = pair.f1B,
-                        f2B = pair.f2B,
-                        f3B = pair.f3B,
-                    )
-                }
+                val entities = pairs.map(::toCustomPairEntity)
                 dao.upsertCustomMinimalPairs(entities)
                 snackbarMessage.value = "Imported ${entities.size} minimal pairs."
             }
@@ -736,55 +652,216 @@ class FormantDeckViewModel(
         )
     }
 
-    private data class AtlasBundle(
-        val deckMode: DeckMode,
-        val atlasChartMode: AtlasChartMode,
-        val selectedVowel: IpaVowel,
-        val selectedConsonant: IpaConsonant,
-        val probeF1Hz: Int,
-        val probeF2Hz: Int,
-        val isProbeCustom: Boolean,
-        val pulseTick: Int,
-    )
+    companion object {
+        internal const val KEY_DECK_MODE = "deck_mode"
+        private const val KEY_ATLAS_CHART_MODE = "atlas_chart_mode"
+        private const val KEY_SELECTED_VOWEL_ID = "selected_vowel_id"
+        private const val KEY_LANG_FILTER = "lang_filter"
+        private const val KEY_STEP_INDEX = "step_index"
+        private const val KEY_SESSION_ANSWERED = "session_answered"
+        private const val KEY_SESSION_CORRECT = "session_correct"
+        private const val KEY_LOOP_START = "loop_start"
+        private const val KEY_LOOP_END = "loop_end"
+    }
+}
 
-    private data class DrillBundle(
-        val languageFilter: String,
-        val question: EarDrillQuestion,
-        val selectedChoiceIsA: Boolean?,
-        val lastAnswerCorrect: Boolean?,
-        val sessionAnswered: Int,
-        val sessionCorrect: Int,
-    )
+private fun buildDrillStatsAndPairs(
+    progress: List<DrillProgressEntity>,
+    custom: List<CustomMinimalPairEntity>,
+): Pair<Map<String, PairMasteryStats>, List<MinimalPair>> {
+    val statsMap = progress.associate {
+        it.pairId to PairMasteryStats(
+            pairId = it.pairId,
+            attempts = it.attempts,
+            correct = it.correct,
+            streak = it.streak,
+            lastReviewedAtMs = it.lastReviewedAtMs,
+        )
+    }
+    val mergedPairs = PhoneticCatalog.minimalPairs + custom.map { entity ->
+        MinimalPair(
+            id = entity.id,
+            languageFamily = entity.languageFamily,
+            contrastLabel = entity.contrastLabel,
+            phonemeA = entity.phonemeA,
+            phonemeB = entity.phonemeB,
+            wordA = entity.wordA,
+            ipaA = entity.ipaA,
+            wordB = entity.wordB,
+            ipaB = entity.ipaB,
+            contrastNote = entity.contrastNote,
+            isVowelPair = entity.isVowelPair,
+            f1A = entity.f1A,
+            f2A = entity.f2A,
+            f3A = entity.f3A,
+            f1B = entity.f1B,
+            f2B = entity.f2B,
+            f3B = entity.f3B,
+        )
+    }
+    return statsMap to mergedPairs
+}
 
-    private data class ShadowBundle(
-        val target: IpaVowel,
-        val loopStart: Float,
-        val loopEnd: Float,
-        val refEnvelope: List<Float>,
-        val userEnvelope: List<Float>?,
-        val isPlaying: Boolean,
-        val isRecording: Boolean,
-        val progress: Float,
-        val isEvaluatingAi: Boolean,
-        val evaluation: ArticulatoryEvaluation?,
-        val takes: List<ShadowingTakeEntity>,
-    )
+private fun assembleUiState(
+    infra: InfraBundle,
+    atlas: AtlasBundle,
+    drill: DrillBundle,
+    shadow: ShadowBundle,
+    modal: ModalBundle,
+): FormantDeckUiState = FormantDeckUiState(
+    deckMode = atlas.deckMode,
+    atlasChartMode = atlas.atlasChartMode,
+    preferences = infra.prefs,
+    entitlement = infra.entitlement,
+    cloudSync = infra.cloudSync,
+    selectedVowel = atlas.selectedVowel,
+    selectedConsonant = atlas.selectedConsonant,
+    probeF1Hz = atlas.probeF1Hz,
+    probeF2Hz = atlas.probeF2Hz,
+    isProbeCustom = atlas.isProbeCustom,
+    pulseTick = atlas.pulseTick,
+    languageFilter = drill.languageFilter,
+    allPairs = infra.allPairs,
+    drillStats = infra.drillStats,
+    currentQuestion = drill.question,
+    selectedChoiceIsA = drill.selectedChoiceIsA,
+    lastAnswerCorrect = drill.lastAnswerCorrect,
+    sessionAnswered = drill.sessionAnswered,
+    sessionCorrect = drill.sessionCorrect,
+    shadowTargetVowel = shadow.target,
+    loopStartFraction = shadow.loopStart,
+    loopEndFraction = shadow.loopEnd,
+    referenceEnvelope = shadow.refEnvelope,
+    userEnvelope = shadow.userEnvelope,
+    isPlayingAudio = shadow.isPlaying,
+    isRecordingAudio = shadow.isRecording,
+    playbackProgress = shadow.progress,
+    isEvaluatingAi = shadow.isEvaluatingAi,
+    lastEvaluation = shadow.evaluation,
+    savedTakes = shadow.takes,
+    showPaywallSheet = modal.showPaywall,
+    showSettingsSheet = modal.showSettings,
+    showAddPairDialog = modal.showAddPair,
+    snackbarMessage = modal.snackbar ?: infra.entitlement.statusMessage,
+)
 
-    private data class ModalBundle(
-        val showPaywall: Boolean,
-        val showSettings: Boolean,
-        val showAddPair: Boolean,
-        val snackbar: String?,
-    )
+private fun writeCacheExportFile(context: Context, fileName: String, content: String): File {
+    val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+    val file = File(dir, fileName)
+    file.writeText(content, Charsets.UTF_8)
+    return file
+}
 
-    private data class InfraBundle(
-        val prefs: UserPreferences,
-        val entitlement: EntitlementState,
-        val cloudSync: CloudSyncState,
-        val drillStats: Map<String, PairMasteryStats>,
-        val allPairs: List<MinimalPair>,
+private fun buildDrillExportRows(state: FormantDeckUiState): List<DrillCsvRow> = state.allPairs.map { pair ->
+    val stat = state.drillStats[pair.id]
+    DrillCsvRow(
+        pairId = pair.id,
+        languageFamily = pair.languageFamily,
+        contrast = pair.contrastLabel,
+        ipaA = pair.ipaA,
+        ipaB = pair.ipaB,
+        attempts = stat?.attempts ?: 0,
+        correct = stat?.correct ?: 0,
+        accuracyPercent = stat?.accuracyPercent ?: 0,
+        streak = stat?.streak ?: 0,
     )
 }
+
+private fun buildCustomPairEntity(
+    languageFamily: String,
+    contrastLabel: String,
+    cleanA: String,
+    ipaA: String,
+    cleanB: String,
+    ipaB: String,
+): CustomMinimalPairEntity = CustomMinimalPairEntity(
+    id = "custom_${UUID.randomUUID().toString().take(8)}",
+    languageFamily = languageFamily.trim().ifBlank { "Custom" }.take(40),
+    contrastLabel = contrastLabel.trim().ifBlank { "Custom Contrast" }.take(80),
+    phonemeA = ipaA.trim().ifBlank { "a" }.take(12),
+    phonemeB = ipaB.trim().ifBlank { "ɑ" }.take(12),
+    wordA = cleanA.take(64),
+    ipaA = ipaA.trim().ifBlank { "/$cleanA/" }.take(32),
+    wordB = cleanB.take(64),
+    ipaB = ipaB.trim().ifBlank { "/$cleanB/" }.take(32),
+    contrastNote = "User-created minimal pair contrast.",
+    isVowelPair = true,
+    f1A = 390,
+    f2A = 2050,
+    f3A = 2650,
+    f1B = 640,
+    f2B = 1320,
+    f3B = 2480,
+)
+
+private fun toCustomPairEntity(pair: MinimalPair): CustomMinimalPairEntity = CustomMinimalPairEntity(
+    id = pair.id.ifBlank { "imp_${UUID.randomUUID().toString().take(8)}" },
+    languageFamily = pair.languageFamily,
+    contrastLabel = pair.contrastLabel,
+    phonemeA = pair.phonemeA,
+    phonemeB = pair.phonemeB,
+    wordA = pair.wordA,
+    ipaA = pair.ipaA,
+    wordB = pair.wordB,
+    ipaB = pair.ipaB,
+    contrastNote = pair.contrastNote,
+    isVowelPair = pair.isVowelPair,
+    f1A = pair.f1A,
+    f2A = pair.f2A,
+    f3A = pair.f3A,
+    f1B = pair.f1B,
+    f2B = pair.f2B,
+    f3B = pair.f3B,
+)
+
+private data class AtlasBundle(
+    val deckMode: DeckMode,
+    val atlasChartMode: AtlasChartMode,
+    val selectedVowel: IpaVowel,
+    val selectedConsonant: IpaConsonant,
+    val probeF1Hz: Int,
+    val probeF2Hz: Int,
+    val isProbeCustom: Boolean,
+    val pulseTick: Int,
+)
+
+private data class DrillBundle(
+    val languageFilter: String,
+    val question: EarDrillQuestion,
+    val selectedChoiceIsA: Boolean?,
+    val lastAnswerCorrect: Boolean?,
+    val sessionAnswered: Int,
+    val sessionCorrect: Int,
+)
+
+private data class ShadowBundle(
+    val target: IpaVowel,
+    val loopStart: Float,
+    val loopEnd: Float,
+    val refEnvelope: List<Float>,
+    val userEnvelope: List<Float>?,
+    val isPlaying: Boolean,
+    val isRecording: Boolean,
+    val progress: Float,
+    val isEvaluatingAi: Boolean,
+    val evaluation: ArticulatoryEvaluation?,
+    val takes: List<ShadowingTakeEntity>,
+)
+
+private data class ModalBundle(
+    val showPaywall: Boolean,
+    val showSettings: Boolean,
+    val showAddPair: Boolean,
+    val snackbar: String?,
+)
+
+private data class InfraBundle(
+    val prefs: UserPreferences,
+    val entitlement: EntitlementState,
+    val cloudSync: CloudSyncState,
+    val drillStats: Map<String, PairMasteryStats>,
+    val allPairs: List<MinimalPair>,
+)
 
 class FormantDeckViewModelFactory(
     private val dao: FormantDao,
@@ -796,7 +873,11 @@ class FormantDeckViewModelFactory(
     private val initialMode: DeckMode = DeckMode.ATLAS,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+    override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
+        val handle = extras.createSavedStateHandle()
+        if (handle.get<String>(FormantDeckViewModel.KEY_DECK_MODE) == null) {
+            handle[FormantDeckViewModel.KEY_DECK_MODE] = initialMode.name
+        }
         return FormantDeckViewModel(
             dao = dao,
             preferencesRepository = preferencesRepository,
@@ -804,7 +885,7 @@ class FormantDeckViewModelFactory(
             audioController = audioController,
             phonemeAiCoach = phonemeAiCoach,
             cloudSyncManager = cloudSyncManager,
-            initialMode = initialMode,
+            savedStateHandle = handle,
         ) as T
     }
 }

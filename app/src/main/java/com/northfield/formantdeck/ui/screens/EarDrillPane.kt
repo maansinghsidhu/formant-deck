@@ -35,7 +35,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -310,7 +310,8 @@ private fun DrillOptionButton(
         else -> MaterialTheme.colorScheme.surfaceContainerLow
     }
     val contentColor = when {
-        answered && (isCorrectOption || isChosen) -> MaterialTheme.colorScheme.onSecondary
+        answered && isCorrectOption -> MaterialTheme.colorScheme.onSecondary
+        answered && isChosen -> MaterialTheme.colorScheme.onError
         else -> MaterialTheme.colorScheme.onSurface
     }
     OutlinedButton(
@@ -407,18 +408,23 @@ fun AddCustomPairDialog(
         ipaB: String,
     ) -> Unit,
 ) {
-    var family by remember { mutableStateOf("Custom") }
-    var contrast by remember { mutableStateOf("Vowel Contrast") }
-    var wordA by remember { mutableStateOf("") }
-    var ipaA by remember { mutableStateOf("") }
-    var wordB by remember { mutableStateOf("") }
-    var ipaB by remember { mutableStateOf("") }
+    var family by rememberSaveable { mutableStateOf("Custom") }
+    var contrast by rememberSaveable { mutableStateOf("Vowel Contrast") }
+    var wordA by rememberSaveable { mutableStateOf("") }
+    var ipaA by rememberSaveable { mutableStateOf("") }
+    var wordB by rememberSaveable { mutableStateOf("") }
+    var ipaB by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.action_add_pair)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = family,
                     onValueChange = { family = it },

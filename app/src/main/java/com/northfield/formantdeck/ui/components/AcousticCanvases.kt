@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -58,6 +59,11 @@ fun VowelTrapezoidCanvas(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
+    val density = LocalDensity.current
+    val padPx = with(density) { 26.dp.toPx() }
+    val hitRadiusPx = with(density) { 24.dp.toPx() }
+    val selectedRadiusPx = with(density) { 10.dp.toPx() }
+    val defaultRadiusPx = with(density) { 8.dp.toPx() }
     val textMeasurer = rememberTextMeasurer()
     val ripple = remember { Animatable(0f) }
 
@@ -90,37 +96,36 @@ fun VowelTrapezoidCanvas(
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(vowels) {
+                .pointerInput(vowels, padPx, hitRadiusPx) {
                     detectTapGestures { offset ->
                         val w = size.width.toFloat()
                         val h = size.height.toFloat()
-                        val pad = 42f
-                        val innerW = (w - pad * 2f).coerceAtLeast(1f)
-                        val innerH = (h - pad * 2f).coerceAtLeast(1f)
+                        val innerW = (w - padPx * 2f).coerceAtLeast(1f)
+                        val innerH = (h - padPx * 2f).coerceAtLeast(1f)
 
                         val closest = vowels.minByOrNull { vowel ->
                             val pt = AcousticMapper.formantsToTrapezoid(vowel.f1Hz, vowel.f2Hz)
-                            val vx = pad + pt.x * innerW
-                            val vy = pad + pt.y * innerH
+                            val vx = padPx + pt.x * innerW
+                            val vy = padPx + pt.y * innerH
                             hypot(offset.x - vx, offset.y - vy)
                         }
                         val hitDist = closest?.let { vowel ->
                             val pt = AcousticMapper.formantsToTrapezoid(vowel.f1Hz, vowel.f2Hz)
-                            hypot(offset.x - (pad + pt.x * innerW), offset.y - (pad + pt.y * innerH))
+                            hypot(offset.x - (padPx + pt.x * innerW), offset.y - (padPx + pt.y * innerH))
                         } ?: Float.MAX_VALUE
 
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        if (closest != null && hitDist <= 46f) {
+                        if (closest != null && hitDist <= hitRadiusPx) {
                             onSelectVowel(closest)
                         } else {
-                            val nx = ((offset.x - pad) / innerW).coerceIn(0f, 1f)
-                            val ny = ((offset.y - pad) / innerH).coerceIn(0f, 1f)
+                            val nx = ((offset.x - padPx) / innerW).coerceIn(0f, 1f)
+                            val ny = ((offset.y - padPx) / innerH).coerceIn(0f, 1f)
                             val (f1, f2) = AcousticMapper.trapezoidToFormants(nx, ny)
                             onProbeFormants(f1, f2, true)
                         }
                     }
                 }
-                .pointerInput(Unit) {
+                .pointerInput(padPx) {
                     detectDragGestures(
                         onDragEnd = {
                             val pt = AcousticMapper.formantsToTrapezoid(probeF1Hz, probeF2Hz)
@@ -129,24 +134,24 @@ fun VowelTrapezoidCanvas(
                         },
                     ) { change, _ ->
                         change.consume()
-                        val pad = 42f
-                        val innerW = (size.width - pad * 2f).coerceAtLeast(1f)
-                        val innerH = (size.height - pad * 2f).coerceAtLeast(1f)
-                        val nx = ((change.position.x - pad) / innerW).coerceIn(0f, 1f)
-                        val ny = ((change.position.y - pad) / innerH).coerceIn(0f, 1f)
+                        val innerW = (size.width - padPx * 2f).coerceAtLeast(1f)
+                        val innerH = (size.height - padPx * 2f).coerceAtLeast(1f)
+                        val nx = ((change.position.x - padPx) / innerW).coerceIn(0f, 1f)
+                        val ny = ((change.position.y - padPx) / innerH).coerceIn(0f, 1f)
                         val (f1, f2) = AcousticMapper.trapezoidToFormants(nx, ny)
                         onProbeFormants(f1, f2, false)
                     }
                 },
         ) {
-            val pad = 42f
-            val innerW = (size.width - pad * 2f).coerceAtLeast(1f)
-            val innerH = (size.height - pad * 2f).coerceAtLeast(1f)
+            val innerW = (size.width - padPx * 2f).coerceAtLeast(1f)
+            val innerH = (size.height - padPx * 2f).coerceAtLeast(1f)
 
             val drawCtx = TrapezoidDrawContext(
-                pad = pad,
+                pad = padPx,
                 innerW = innerW,
                 innerH = innerH,
+                selectedRadius = selectedRadiusPx,
+                defaultRadius = defaultRadiusPx,
                 gridColor = gridColor,
                 primaryColor = primaryColor,
                 secondaryColor = secondaryColor,
@@ -168,8 +173,8 @@ fun VowelTrapezoidCanvas(
 
             if (isProbeCustom) {
                 val pt = AcousticMapper.formantsToTrapezoid(probeF1Hz, probeF2Hz)
-                val px = pad + pt.x * innerW
-                val py = pad + pt.y * innerH
+                val px = padPx + pt.x * innerW
+                val py = padPx + pt.y * innerH
                 drawCircle(
                     color = secondaryColor.copy(alpha = 0.22f),
                     radius = 22f + ripple.value * 16f,
@@ -189,6 +194,8 @@ private data class TrapezoidDrawContext(
     val pad: Float,
     val innerW: Float,
     val innerH: Float,
+    val selectedRadius: Float,
+    val defaultRadius: Float,
     val gridColor: androidx.compose.ui.graphics.Color,
     val primaryColor: androidx.compose.ui.graphics.Color,
     val secondaryColor: androidx.compose.ui.graphics.Color,
@@ -243,10 +250,18 @@ private fun DrawScope.drawTrapezoidGrid(ctx: TrapezoidDrawContext) {
     )
 
     val axisStyle = TextStyle(color = axisColor, fontSize = 10.sp, fontWeight = FontWeight.Medium)
-    drawText(textMeasurer, "F2 2450 Hz", topLeft = Offset(pad, 10f), style = axisStyle)
-    drawText(textMeasurer, "F2 650 Hz", topLeft = Offset(size.width - pad - 96f, 10f), style = axisStyle)
-    drawText(textMeasurer, "F1 230", topLeft = Offset(6f, pad - 8f), style = axisStyle)
-    drawText(textMeasurer, "F1 860", topLeft = Offset(6f, pad + innerH - 12f), style = axisStyle)
+    val f2RightMeasured = textMeasurer.measure("F2 650 Hz", axisStyle)
+    val f1BotMeasured = textMeasurer.measure("F1 860", axisStyle)
+    drawText(textMeasurer, "F2 2450 Hz", topLeft = Offset(pad, 2.dp.toPx()), style = axisStyle)
+    drawText(
+        textLayoutResult = f2RightMeasured,
+        topLeft = Offset(size.width - pad - f2RightMeasured.size.width, 2.dp.toPx()),
+    )
+    drawText(textMeasurer, "F1 230", topLeft = Offset(4.dp.toPx(), pad - 6.dp.toPx()), style = axisStyle)
+    drawText(
+        textLayoutResult = f1BotMeasured,
+        topLeft = Offset(4.dp.toPx(), pad + innerH - f1BotMeasured.size.height),
+    )
 }
 
 private fun DrawScope.drawVowelNodes(
@@ -284,14 +299,15 @@ private fun DrawScope.drawVowelNodes(
             vowel.rounded -> secondaryColor
             else -> onSurface
         }
+        val radiusPx = if (isSelected) ctx.selectedRadius else ctx.defaultRadius
         drawCircle(
             color = if (isSelected) primaryColor else surfaceBg,
-            radius = if (isSelected) 16f else 13f,
+            radius = radiusPx,
             center = Offset(cx, cy),
         )
         drawCircle(
             color = nodeColor,
-            radius = if (isSelected) 16f else 13f,
+            radius = radiusPx,
             center = Offset(cx, cy),
             style = Stroke(width = if (isSelected) 3.5f else 2f),
         )
@@ -301,7 +317,7 @@ private fun DrawScope.drawVowelNodes(
             style = TextStyle(
                 fontFamily = SourceSerif4Family,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp,
+                fontSize = 12.sp,
                 color = if (isSelected) surfaceBg else nodeColor,
             ),
         )

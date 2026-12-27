@@ -1,0 +1,31 @@
+appId: com.northfield.formantdeck
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "tab_ear_drill"
+- assertVisible:
+    id: "btn_choice_a"
+- assertVisible:
+    id: "btn_choice_b"
+- tapOn:
+    id: "btn_play_drill"
+- tapOn:
+    id: "btn_choice_a"
+- assertVisible:
+    id: "drill_feedback_banner"
+- takeScreenshot: "02-minimal-pair-ear-drill"
+- scrollUntilVisible:
+    element:
+      id: "btn_next_drill"
+    direction: DOWN
+- tapOn:
+    id: "btn_next_drill"
+- scrollUntilVisible:
+    element:
+      id: "filter_Romance"
+    direction: UP
+- tapOn:
+    id: "filter_Romance"
+- assertVisible:
+    id: "drill_session_score"

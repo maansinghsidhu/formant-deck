@@ -1,0 +1,32 @@
+appId: com.northfield.formantdeck
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "vowel_trapezoid_canvas"
+- assertVisible:
+    id: "selected_vowel_title"
+- tapOn:
+    id: "vowel_chip_v_ih"
+- assertVisible: ".*ship.*"
+- scrollUntilVisible:
+    element:
+      id: "btn_play_phoneme"
+    direction: DOWN
+- tapOn:
+    id: "btn_play_phoneme"
+- takeScreenshot: "01-vowel-trapezoid"
+- scrollUntilVisible:
+    element:
+      id: "chip_consonants"
+    direction: UP
+- tapOn:
+    id: "chip_consonants"
+- assertVisible:
+    id: "consonant_chip_c_theta"
+- tapOn:
+    id: "consonant_chip_c_theta"
+- tapOn:
+    id: "chip_vowels"
+- assertVisible:
+    id: "vowel_trapezoid_canvas"
