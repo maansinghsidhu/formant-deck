@@ -145,8 +145,10 @@ class FormantDeckViewModel(
     private val showAddPairDialog = MutableStateFlow(false)
     private val snackbarMessage = MutableStateFlow<String?>(null)
 
-    private val drillStatsFlow = dao.observeDrillProgress()
-        .combine(dao.observeCustomMinimalPairs()) { progress, custom ->
+    private val drillStatsFlow = combine(
+        dao.observeDrillProgress(),
+        dao.observeCustomMinimalPairs(),
+    ) { progress, custom ->
         val statsMap = progress.associate {
             it.pairId to PairMasteryStats(
                 pairId = it.pairId,
@@ -206,8 +208,11 @@ class FormantDeckViewModel(
         shadowTargetVowel,
         combine(loopStartFraction, loopEndFraction) { a, b -> a to b },
         combine(referencePcm, userPcm) { ref, usr -> ref to usr },
-        combine(audioController.isPlaying, audioController.isRecording, audioController.playbackProgress) {
-            p, r, prog ->
+        combine(
+            audioController.isPlaying,
+            audioController.isRecording,
+            audioController.playbackProgress,
+        ) { p, r, prog ->
             Triple(p, r, prog)
         },
         combine(isEvaluatingAi, lastEvaluation, dao.observeShadowingTakes()) { eval, res, takes ->
