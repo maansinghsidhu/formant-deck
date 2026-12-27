@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">Estúdio editorial de IPA e sombras acústicas</string>
+
+    <string name="deck_mode_atlas">Atlas</string>
+    <string name="deck_mode_ear_drill">Treino de ouvido</string>
+    <string name="deck_mode_shadowing">Sombra</string>
+
+    <string name="atlas_vowels_tab">Trapezídio vocélico</string>
+    <string name="atlas_consonants_tab">Tabela de consoantes</string>
+    <string name="action_play_tone">Reproduzir formante</string>
+    <string name="action_play_consonant">Reproduzir consoante</string>
+    <string name="action_shadow_this">Sondar som</string>
+
+    <string name="drill_prompt_title">Ouça e escolha o fonema correspondente</string>
+    <string name="action_play_target">Reproduzir som alvo</string>
+    <string name="action_next_pair">Próximo par mínimo</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="action_add_pair">Adicionar par</string>
+    <string name="confusion_matrix_title">Análise de confusão acústica</string>
+    <string name="confusion_matrix_locked_note">Desbloqueie o Pro para ver a análise multilíngue e exportações Anki/PDF.</string>
+    <string name="pro_unlock_cta">Desbloquear Pro</string>
+
+    <string name="action_play_ab_loop">Reproduzir loop AB</string>
+    <string name="action_stop_loop">Parar loop</string>
+    <string name="action_record_take">Gravar tomada</string>
+    <string name="action_recording">Gravando…</string>
+    <string name="action_play_ref">Reproduzir ref</string>
+    <string name="action_ai_coach">Treinador IA</string>
+    <string name="export_studio_title">Estúdio de exportação</string>
+    <string name="saved_takes_title">Tomadas de sombra salvas</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro ativo</string>
+    <string name="pro_subtitle">Treinamento multimodal de articulação com Gemini 2.5 Flash, exportações Anki e PDF, análise de confusão e sincronização na nuvem.</string>
+    <string name="pro_pending_notice">Compra pendente de confirmação do Google Play. O Pro é desbloqueado após a confirmação do pagamento.</string>
+    <string name="action_subscribe">Escolher</string>
+    <string name="action_restore_purchases">Restaurar compras</string>
+    <string name="cloud_sync_title">Sincronização em nuvem opcional</string>
+    <string name="cloud_sync_optional_desc">100% offline por padrão. Faça login com o Google apenas se desejar backup multi-dispositivo no Firestore.</string>
+    <string name="action_google_signin">Entrar com o Google</string>
+    <string name="action_sign_out">Sair</string>
+    <string name="action_sync_now">Sincronizar agora</string>
+    <string name="debug_pro_preview_title">Depurar / Testar visualização Pro</string>
+    <string name="debug_pro_preview_desc">Alternar nível Pro localmente para testes offline sem faturamento do Google Play.</string>
+
+    <string name="settings_title">Configurações do estúdio</string>
+    <string name="settings_theme_label">Aparência</string>
+    <string name="settings_dynamic_color">Cor dinâmica Material You</string>
+    <string name="settings_dynamic_color_desc">Usar paleta do papel de parede em vez de Marfim e Terracota Editorial.</string>
+    <string name="action_manage_pro_sync">Gerenciar plano Pro e sincronização</string>
+    <string name="settings_import_anki_title">Importar baralho JSON Anki</string>
+    <string name="action_import_deck">Importar baralho</string>
+    <string name="action_privacy_policy">Política de privacidade</string>
+    <string name="action_close">Fechar</string>
+
+    <string name="tile_shadowing_label">Baralho sombra</string>
+    <string name="tile_shadowing_subtitle">Gravador IPA 1 toque</string>
+    <string name="shortcut_atlas_short">Atlas IPA</string>
+    <string name="shortcut_atlas_long">Abrir trapezídio vocélico IPA</string>
+    <string name="shortcut_shadow_short">Baralho sombra</string>
+    <string name="shortcut_shadow_long">Abrir gravador de pronúncia</string>
+</resources>

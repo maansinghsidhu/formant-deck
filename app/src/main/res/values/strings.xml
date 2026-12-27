@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">Editorial IPA &amp; Acoustic Shadowing Studio</string>
+
+    <string name="deck_mode_atlas">Atlas</string>
+    <string name="deck_mode_ear_drill">Ear Drill</string>
+    <string name="deck_mode_shadowing">Shadowing</string>
+
+    <string name="atlas_vowels_tab">Vowel Trapezoid</string>
+    <string name="atlas_consonants_tab">Consonant Chart</string>
+    <string name="action_play_tone">Play Formant</string>
+    <string name="action_play_consonant">Play Consonant</string>
+    <string name="action_shadow_this">Shadow Sound</string>
+
+    <string name="drill_prompt_title">Listen and choose the matching phoneme</string>
+    <string name="action_play_target">Play Target Sound</string>
+    <string name="action_next_pair">Next Minimal Pair</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_add_pair">Add Pair</string>
+    <string name="confusion_matrix_title">Acoustic Confusion Analytics</string>
+    <string name="confusion_matrix_locked_note">Unlock Pro to view multi-language confusion breakdown and Anki/PDF exports.</string>
+    <string name="pro_unlock_cta">Unlock Pro</string>
+
+    <string name="action_play_ab_loop">Play AB Loop</string>
+    <string name="action_stop_loop">Stop Loop</string>
+    <string name="action_record_take">Record Take</string>
+    <string name="action_recording">Recording…</string>
+    <string name="action_play_ref">Play Ref</string>
+    <string name="action_ai_coach">AI Coach</string>
+    <string name="export_studio_title">Export Studio</string>
+    <string name="saved_takes_title">Saved Shadowing Takes</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro Active</string>
+    <string name="pro_subtitle">Gemini 2.5 Flash multimodal articulatory coaching, Anki &amp; PDF exports, confusion analytics, and multi-device cloud sync.</string>
+    <string name="pro_pending_notice">Purchase pending Google Play confirmation. Pro unlocks once payment clears.</string>
+    <string name="action_subscribe">Choose</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="cloud_sync_title">Optional Cloud Sync</string>
+    <string name="cloud_sync_optional_desc">100% offline by default. Sign in with Google only if you want multi-device Firestore backup.</string>
+    <string name="action_google_signin">Sign in with Google</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_sync_now">Sync Now</string>
+    <string name="debug_pro_preview_title">Debug / Test Pro Preview</string>
+    <string name="debug_pro_preview_desc">Toggle Pro tier locally for offline QA without Google Play billing.</string>
+
+    <string name="settings_title">Studio Settings</string>
+    <string name="settings_theme_label">Appearance</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Use wallpaper palette instead of Editorial Ivory &amp; Terracotta.</string>
+    <string name="action_manage_pro_sync">Manage Pro Plan &amp; Cloud Sync</string>
+    <string name="settings_import_anki_title">Import Anki JSON Deck</string>
+    <string name="action_import_deck">Import Deck</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+    <string name="action_close">Close</string>
+
+    <string name="tile_shadowing_label">Shadow Deck</string>
+    <string name="tile_shadowing_subtitle">1-tap IPA recorder</string>
+    <string name="shortcut_atlas_short">IPA Atlas</string>
+    <string name="shortcut_atlas_long">Open IPA Vowel Trapezoid</string>
+    <string name="shortcut_shadow_short">Shadow Deck</string>
+    <string name="shortcut_shadow_long">Open Pronunciation Shadowing Recorder</string>
+</resources>

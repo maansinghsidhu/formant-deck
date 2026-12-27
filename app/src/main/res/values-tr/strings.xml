@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">Editoryal IPA ve Akustik Gölgeleme Stüdyosu</string>
+
+    <string name="deck_mode_atlas">Atlas</string>
+    <string name="deck_mode_ear_drill">Kulak Eğitimi</string>
+    <string name="deck_mode_shadowing">Gölgeleme</string>
+
+    <string name="atlas_vowels_tab">Ünlü Trapezoidi</string>
+    <string name="atlas_consonants_tab">Ünsüz Tablosu</string>
+    <string name="action_play_tone">Formant Çal</string>
+    <string name="action_play_consonant">Ünsüz Çal</string>
+    <string name="action_shadow_this">Sesi Gölgele</string>
+
+    <string name="drill_prompt_title">Dinleyin ve eşleşen fonemi seçin</string>
+    <string name="action_play_target">Hedef Sesi Çal</string>
+    <string name="action_next_pair">Sonraki Minimal Çift</string>
+    <string name="action_export_csv">CSV Dışa Aktar</string>
+    <string name="action_add_pair">Çift Ekle</string>
+    <string name="confusion_matrix_title">Akustik Karışıklık Analizi</string>
+    <string name="confusion_matrix_locked_note">Çok dilli karışıklık dağılımını ve Anki/PDF dışa aktarımlarını görmek için Pro\'nun kilidini açın.</string>
+    <string name="pro_unlock_cta">Pro\'nun Kilidini Aç</string>
+
+    <string name="action_play_ab_loop">AB Döngüsünü Çal</string>
+    <string name="action_stop_loop">Döngüyü Durdur</string>
+    <string name="action_record_take">Kayıt Al</string>
+    <string name="action_recording">Kaydediliyor…</string>
+    <string name="action_play_ref">Referansı Çal</string>
+    <string name="action_ai_coach">Yapay Zeka Koçu</string>
+    <string name="export_studio_title">Dışa Aktarma Stüdyosu</string>
+    <string name="saved_takes_title">Kaydedilen Gölgeleme Kayıtları</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro Aktif</string>
+    <string name="pro_subtitle">Gemini 2.5 Flash çok modlu boğumlama koçluğu, Anki &amp; PDF dışa aktarımları, karışıklık analizi ve bulut senkronizasyonu.</string>
+    <string name="pro_pending_notice">Satın alma Google Play onayı bekleniyor. Ödeme onaylandığında Pro kilidi açılır.</string>
+    <string name="action_subscribe">Seç</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="cloud_sync_title">İsteğe Bağlı Bulut Senkronizasyonu</string>
+    <string name="cloud_sync_optional_desc">Varsayılan olarak %100 çevrimdışı. Çok cihazlı Firestore yedeği istiyorsanız Google ile oturum açın.</string>
+    <string name="action_google_signin">Google ile Oturum Aç</string>
+    <string name="action_sign_out">Oturumu Kapat</string>
+    <string name="action_sync_now">Şimdi Senkronize Et</string>
+    <string name="debug_pro_preview_title">Pro Önizlemeyi Hata Ayıkla / Test Et</string>
+    <string name="debug_pro_preview_desc">Google Play faturalandırması olmadan çevrimdışı test için Pro katmanını yerel olarak değiştirin.</string>
+
+    <string name="settings_title">Stüdyo Ayarları</string>
+    <string name="settings_theme_label">Görünüm</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_desc">Fildişi ve Pişmiş Toprak yerine duvar kağıdı paletini kullan.</string>
+    <string name="action_manage_pro_sync">Pro Planı ve Senkronizasyonu Yönet</string>
+    <string name="settings_import_anki_title">Anki JSON Destesi İçe Aktar</string>
+    <string name="action_import_deck">Desteyi İçe Aktar</string>
+    <string name="action_privacy_policy">Gizlilik Politikası</string>
+    <string name="action_close">Kapat</string>
+
+    <string name="tile_shadowing_label">Gölge Destesi</string>
+    <string name="tile_shadowing_subtitle">1-Dokunuş IPA Kaydedici</string>
+    <string name="shortcut_atlas_short">IPA Atlası</string>
+    <string name="shortcut_atlas_long">IPA Ünlü Trapezoidini Aç</string>
+    <string name="shortcut_shadow_short">Gölge Destesi</string>
+    <string name="shortcut_shadow_long">Telaffuz Gölgeleme Kaydedicisini Aç</string>
+</resources>

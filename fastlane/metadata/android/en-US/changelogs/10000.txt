@@ -1,0 +1,1 @@
+Initial release of FormantDeck (v1.0.0). Interactive IPA acoustic atlas, minimal-pair ear training, and AB-loop shadowing studio.

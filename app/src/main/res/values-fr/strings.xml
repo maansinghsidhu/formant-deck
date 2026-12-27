@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">Studio éditorial d\'IPA et de shadowing acoustique</string>
+
+    <string name="deck_mode_atlas">Atlas</string>
+    <string name="deck_mode_ear_drill">Exercice d\'oreille</string>
+    <string name="deck_mode_shadowing">Shadowing</string>
+
+    <string name="atlas_vowels_tab">Trapèze vocalique</string>
+    <string name="atlas_consonants_tab">Tableau des consonnes</string>
+    <string name="action_play_tone">Jouer le formant</string>
+    <string name="action_play_consonant">Jouer la consonne</string>
+    <string name="action_shadow_this">Shadower le son</string>
+
+    <string name="drill_prompt_title">Écoutez et choisissez le phonème correspondant</string>
+    <string name="action_play_target">Jouer le son cible</string>
+    <string name="action_next_pair">Paire minimale suivante</string>
+    <string name="action_export_csv">Exporter en CSV</string>
+    <string name="action_add_pair">Ajouter une paire</string>
+    <string name="confusion_matrix_title">Analyse de confusion acoustique</string>
+    <string name="confusion_matrix_locked_note">Débloquez Pro pour voir la ventilation multilingue et les exportations Anki/PDF.</string>
+    <string name="pro_unlock_cta">Débloquer Pro</string>
+
+    <string name="action_play_ab_loop">Jouer la boucle AB</string>
+    <string name="action_stop_loop">Arrêter la boucle</string>
+    <string name="action_record_take">Enregistrer une prise</string>
+    <string name="action_recording">Enregistrement…</string>
+    <string name="action_play_ref">Jouer la réf</string>
+    <string name="action_ai_coach">Coach IA</string>
+    <string name="export_studio_title">Studio d\'exportation</string>
+    <string name="saved_takes_title">Prises de shadowing enregistrées</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro actif</string>
+    <string name="pro_subtitle">Entraînement multimodal d\'articulation avec Gemini 2.5 Flash, exportations Anki et PDF, analyse de confusion et synchronisation cloud.</string>
+    <string name="pro_pending_notice">Achat en attente de confirmation Google Play. Pro se débloque une fois le paiement validé.</string>
+    <string name="action_subscribe">Choisir</string>
+    <string name="action_restore_purchases">Restaurer les achats</string>
+    <string name="cloud_sync_title">Synchronisation cloud optionnelle</string>
+    <string name="cloud_sync_optional_desc">100% hors-ligne par défaut. Connectez-vous avec Google uniquement pour la sauvegarde multi-appareils sur Firestore.</string>
+    <string name="action_google_signin">Se connecter avec Google</string>
+    <string name="action_sign_out">Se déconnecter</string>
+    <string name="action_sync_now">Synchroniser</string>
+    <string name="debug_pro_preview_title">Déboguer / Tester l\'aperçu Pro</string>
+    <string name="debug_pro_preview_desc">Basculer le niveau Pro localement pour des tests hors-ligne sans facturation Google Play.</string>
+
+    <string name="settings_title">Paramètres du studio</string>
+    <string name="settings_theme_label">Apparence</string>
+    <string name="settings_dynamic_color">Couleur dynamique Material You</string>
+    <string name="settings_dynamic_color_desc">Utiliser la palette du fond d\'écran au lieu d\'Ivoire et Terre cuite.</string>
+    <string name="action_manage_pro_sync">Gérer le plan Pro et la synchro</string>
+    <string name="settings_import_anki_title">Importer un deck JSON Anki</string>
+    <string name="action_import_deck">Importer le deck</string>
+    <string name="action_privacy_policy">Politique de confidentialité</string>
+    <string name="action_close">Fermer</string>
+
+    <string name="tile_shadowing_label">Deck shadowing</string>
+    <string name="tile_shadowing_subtitle">Enregistreur IPA en 1 clic</string>
+    <string name="shortcut_atlas_short">Atlas IPA</string>
+    <string name="shortcut_atlas_long">Ouvrir le trapèze vocalique IPA</string>
+    <string name="shortcut_shadow_short">Deck shadowing</string>
+    <string name="shortcut_shadow_long">Ouvrir l\'enregistreur de prononciation</string>
+</resources>

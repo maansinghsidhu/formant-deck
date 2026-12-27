@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">에디토리얼 IPA 및 어쿠스틱 섀도잉 스튜디오</string>
+
+    <string name="deck_mode_atlas">아틀라스</string>
+    <string name="deck_mode_ear_drill">청취 훈련</string>
+    <string name="deck_mode_shadowing">섀도잉</string>
+
+    <string name="atlas_vowels_tab">모음 사다리꼴</string>
+    <string name="atlas_consonants_tab">자음 차트</string>
+    <string name="action_play_tone">포먼트 재생</string>
+    <string name="action_play_consonant">자음 재생</string>
+    <string name="action_shadow_this">섀도잉하기</string>
+
+    <string name="drill_prompt_title">음성을 듣고 일치하는 음소를 선택하세요</string>
+    <string name="action_play_target">목표 음성 재생</string>
+    <string name="action_next_pair">다음 최소 대립쌍</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="action_add_pair">쌍 추가</string>
+    <string name="confusion_matrix_title">음향 혼동 분석</string>
+    <string name="confusion_matrix_locked_note">다국어 혼동 분석 및 Anki/PDF 내보내기를 보려면 Pro를 잠금 해제하세요.</string>
+    <string name="pro_unlock_cta">Pro 잠금 해제</string>
+
+    <string name="action_play_ab_loop">AB 루프 재생</string>
+    <string name="action_stop_loop">루프 중지</string>
+    <string name="action_record_take">녹음하기</string>
+    <string name="action_recording">녹음 중…</string>
+    <string name="action_play_ref">기준음 재생</string>
+    <string name="action_ai_coach">AI 코치</string>
+    <string name="export_studio_title">내보내기 스튜디오</string>
+    <string name="saved_takes_title">저장된 섀도잉 녹음</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro 활성화됨</string>
+    <string name="pro_subtitle">Gemini 2.5 Flash 멀티모달 조음 코칭, Anki 및 PDF 내보내기, 혼동 분석 및 클라우드 동기화.</string>
+    <string name="pro_pending_notice">Google Play 결제 확인 대기 중입니다. 결제 완료 시 Pro가 잠금 해제됩니다.</string>
+    <string name="action_subscribe">선택</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="cloud_sync_title">선택적 클라우드 동기화</string>
+    <string name="cloud_sync_optional_desc">기본적으로 100% 오프라인 작동. 멀티 디바이스 Firestore 백업을 원할 때만 Google로 로그인하세요.</string>
+    <string name="action_google_signin">Google로 인</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="action_sync_now">지금 동기화</string>
+    <string name="debug_pro_preview_title">Pro 미리보기 디버그 / 테스트</string>
+    <string name="debug_pro_preview_desc">Google Play 결제 없이 오프라인 테스트를 위해 로컬에서 Pro 등급을 전환합니다.</string>
+
+    <string name="settings_title">스튜디오 설정</string>
+    <string name="settings_theme_label">화면 테마</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_dynamic_color_desc">아이보리 및 테라코타 대신 배경화면 팔레트를 사용합니다.</string>
+    <string name="action_manage_pro_sync">Pro 플랜 및 클라우드 동기화 관리</string>
+    <string name="settings_import_anki_title">Anki JSON 덱 가져오기</string>
+    <string name="action_import_deck">덱 가져오기</string>
+    <string name="action_privacy_policy">개인정보 처리방침</string>
+    <string name="action_close">닫기</string>
+
+    <string name="tile_shadowing_label">섀도 덱</string>
+    <string name="tile_shadowing_subtitle">1탭 IPA 녹음기</string>
+    <string name="shortcut_atlas_short">IPA 아틀라스</string>
+    <string name="shortcut_atlas_long">IPA 모음 사다리꼴 열기</string>
+    <string name="shortcut_shadow_short">섀도 덱</string>
+    <string name="shortcut_shadow_long">발음 섀도잉 녹음기 열기</string>
+</resources>

@@ -1,0 +1,5 @@
+FormantDeck, fonetik öğrencileri, dil öğrenenler ve ses profesyonelleri için tasarlanmış editoryal bir IPA ünlü formantı atlası ve akustik gölgeleme stüdyosudur.
+
+Sıkıştırılmamış fonem sentezine sahip interaktif 2D F1/F2 IPA ünlü trapezoidini keşfedin. İngilizce, Romen ve Slav dillerindeki minimal çift ayrım çalışmaları ve karışıklık matrisi analiziyle kulağınızı eğitin. Referans dalga biçimlerine sahip çift kanallı AB döngü gölgeleme oynatıcı ile sesinizi kaydedin.
+
+Pro özellikler arasında Gemini 2.5 Flash çok modlu boğumlama koçluğu, Anki bilgi kartı & PDF dışa aktarımları ve Firebase Firestore ile isteğe bağlı çok cihazlı bulut senkronizasyonu yer alır. %100 çevrimdışı öncelikli, reklamsız ve zorunlu oturum açma duvarı olmadan geliştirilmiştir.

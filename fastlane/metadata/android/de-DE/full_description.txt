@@ -1,0 +1,5 @@
+FormantDeck ist ein redaktionelles IPA-Vokaltrapez- und akustisches Shadowing-Studio für Phonetikstudenten, Sprachlerner und Sprachprofis.
+
+Entdecken Sie das interaktive 2D F1/F2 IPA-Vokaltrapez mit unkomprimierter Phonemsynthese. Trainieren Sie Ihr Gehör mit Minimalpaar-Diskriminationsübungen für englische, romanische und slawische Kontraste, komplett mit Verwirrungsmatrizen-Analysen. Nehmen Sie Ihre Stimme mit dem dualen AB-Loop-Shadowing-Player inklusive Referenz-Wellenformen auf.
+
+Pro-Funktionen umfassen multimodales Artikulationscoaching mit Gemini 2.5 Flash, Anki-Flashcard- & PDF-Exporte sowie optionale Cloud-Synchronisierung über Firebase Firestore. 100% offline-fähig, werbefrei und ohne Zwangsanmeldung.

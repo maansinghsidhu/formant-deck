@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormantDeck</string>
+    <string name="brand_name">FormantDeck</string>
+    <string name="brand_subtitle">Studio IPA &amp; Shadowing Akustik Editorial</string>
+
+    <string name="deck_mode_atlas">Atlas</string>
+    <string name="deck_mode_ear_drill">Latihan Telinga</string>
+    <string name="deck_mode_shadowing">Shadowing</string>
+
+    <string name="atlas_vowels_tab">Trapesium Vokal</string>
+    <string name="atlas_consonants_tab">Bagan Konsonan</string>
+    <string name="action_play_tone">Putar Forman</string>
+    <string name="action_play_consonant">Putar Konsonan</string>
+    <string name="action_shadow_this">Shadow Suara</string>
+
+    <string name="drill_prompt_title">Dengarkan dan pilih fonem yang cocok</string>
+    <string name="action_play_target">Putar Suara Target</string>
+    <string name="action_next_pair">Pasangan Minimal Berikutnya</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_add_pair">Tambah Pasangan</string>
+    <string name="confusion_matrix_title">Analisis Kebingungan Akustik</string>
+    <string name="confusion_matrix_locked_note">Buka Pro untuk melihat rincian kebingungan multibahasa dan ekspor Anki/PDF.</string>
+    <string name="pro_unlock_cta">Buka Pro</string>
+
+    <string name="action_play_ab_loop">Putar Perulangan AB</string>
+    <string name="action_stop_loop">Hentikan Perulangan</string>
+    <string name="action_record_take">Rekam Take</string>
+    <string name="action_recording">Merekam…</string>
+    <string name="action_play_ref">Putar Ref</string>
+    <string name="action_ai_coach">Pelatih AI</string>
+    <string name="export_studio_title">Studio Ekspor</string>
+    <string name="saved_takes_title">Take Shadowing Tersimpan</string>
+
+    <string name="pro_upgrade_title">FormantDeck Pro</string>
+    <string name="pro_active_title">FormantDeck Pro Aktif</string>
+    <string name="pro_subtitle">Pelatihan artikulasi multimodal Gemini 2.5 Flash, ekspor Anki &amp; PDF, analisis kebingungan, dan sinkronisasi cloud.</string>
+    <string name="pro_pending_notice">Pembelian menunggu konfirmasi Google Play. Pro terbuka setelah pembayaran selesai.</string>
+    <string name="action_subscribe">Pilih</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="cloud_sync_title">Sinkronisasi Cloud Opsional</string>
+    <string name="cloud_sync_optional_desc">100% offline secara default. Masuk dengan Google hanya jika Anda ingin cadangan Firestore multi-perangkat.</string>
+    <string name="action_google_signin">Masuk dengan Google</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="action_sync_now">Sinkronkan Sekarang</string>
+    <string name="debug_pro_preview_title">Debug / Uji Pratinjau Pro</string>
+    <string name="debug_pro_preview_desc">Alihkan tingkat Pro secara lokal untuk pengujian offline tanpa penagihan Google Play.</string>
+
+    <string name="settings_title">Pengaturan Studio</string>
+    <string name="settings_theme_label">Tampilan</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_desc">Gunakan palet wallpaper alih-alih Gading &amp; Terakota Editorial.</string>
+    <string name="action_manage_pro_sync">Kelola Paket Pro &amp; Sinkronisasi</string>
+    <string name="settings_import_anki_title">Impor Dek JSON Anki</string>
+    <string name="action_import_deck">Impor Dek</string>
+    <string name="action_privacy_policy">Kebijakan Privasi</string>
+    <string name="action_close">Tutup</string>
+
+    <string name="tile_shadowing_label">Dek Shadow</string>
+    <string name="tile_shadowing_subtitle">Perekam IPA 1-ketuk</string>
+    <string name="shortcut_atlas_short">Atlas IPA</string>
+    <string name="shortcut_atlas_long">Buka Trapesium Vokal IPA</string>
+    <string name="shortcut_shadow_short">Dek Shadow</string>
+    <string name="shortcut_shadow_long">Buka Perekam Shadowing Pengucapan</string>
+</resources>

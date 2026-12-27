@@ -1,0 +1,5 @@
+FormantDeck is an editorial IPA vowel-formant atlas and acoustic shadowing studio designed for serious phonetics students, language learners, and speech professionals.
+
+Explore the interactive 2D F1/F2 IPA vowel trapezoid with uncompressed phoneme synthesis. Train your ear with minimal-pair discrimination drills across English, Romance, and Slavic contrasts, complete with confusion-matrix analytics. Record your voice using the dual-track AB-loop shadowing player with reference waveforms and speed-preserving playback.
+
+Pro features include Gemini 2.5 Flash multimodal articulatory coaching, Anki flashcard and PDF exports, and optional multi-device Firebase Firestore cloud sync. Built 100% offline-first with zero ads and zero mandatory login walls.

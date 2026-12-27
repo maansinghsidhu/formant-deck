@@ -1,0 +1,5 @@
+FormantDeck es un estudio editorial de fonética IPA y sombras acústicas diseñado para estudiantes de fonética, políglotas y profesionales de la voz.
+
+Explore el trapezoide vocálico interactivo 2D F1/F2 con síntesis de fonemas sin comprimir. Entrene su oído con ejercicios de discriminación de pares mínimos en contrastes en inglés, romances y eslavos, acompañados de análisis de confusión. Grabe su voz con el reproductor de sombras de bucle AB de doble pista con formas de onda de referencia.
+
+Las funciones Pro incluyen entrenamiento articulatorio multimodal con Gemini 2.5 Flash, exportación de tarjetas Anki y PDF, y sincronización en la nube opcional mediante Firebase Firestore. Diseñado 100% offline, sin anuncios ni registros obligatorios.
