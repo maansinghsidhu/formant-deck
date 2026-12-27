@@ -177,25 +177,37 @@ class ShadowingAudioController(
 
         try {
             runCatching {
-                track.playbackParams = PlaybackParams().setSpeed(speed.coerceIn(0.6f, 1.2f)).setPitch(1.0f)
+                track.playbackParams = PlaybackParams()
+                    .setSpeed(speed.coerceIn(0.6f, 1.2f))
+                    .setPitch(1.0f)
             }
             track.play()
-            do {
-                val chunkSize = 1024
-                var offset = 0
-                while (offset < slice.size && kotlinx.coroutines.currentCoroutineContext().isActive) {
-                    val count = minOf(chunkSize, slice.size - offset)
-                    track.write(slice, offset, count)
-                    offset += count
-                    val frac = offset.toFloat() / slice.size.toFloat()
-                    _playbackProgress.value = loopStartFraction + (loopEndFraction - loopStartFraction) * frac
-                }
-                if (loop) delay(120L)
-            } while (loop && kotlinx.coroutines.currentCoroutineContext().isActive)
+            streamLoopChunks(track, slice, loopStartFraction, loopEndFraction, loop)
         } finally {
             runCatching { track.stop() }
             runCatching { track.release() }
         }
+    }
+
+    private suspend fun streamLoopChunks(
+        track: AudioTrack,
+        slice: ShortArray,
+        loopStartFraction: Float,
+        loopEndFraction: Float,
+        loop: Boolean,
+    ) {
+        val chunkSize = 1024
+        do {
+            var offset = 0
+            while (offset < slice.size && kotlinx.coroutines.currentCoroutineContext().isActive) {
+                val count = minOf(chunkSize, slice.size - offset)
+                track.write(slice, offset, count)
+                offset += count
+                val frac = offset.toFloat() / slice.size.toFloat()
+                _playbackProgress.value = loopStartFraction + (loopEndFraction - loopStartFraction) * frac
+            }
+            if (loop) delay(120L)
+        } while (loop && kotlinx.coroutines.currentCoroutineContext().isActive)
     }
 
     private fun captureMicPcm(durationMs: Int): ShortArray? {

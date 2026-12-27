@@ -24,8 +24,8 @@ object FormantSynthesizer {
         f3Hz: Int,
         durationMs: Int = 520,
         f0Hz: Double = 148.0,
-        sampleRate: Int = SAMPLE_RATE,
     ): ShortArray {
+        val sampleRate = SAMPLE_RATE
         val totalSamples = ((durationMs / 1000.0) * sampleRate).roundToInt().coerceAtLeast(1)
         val out = ShortArray(totalSamples)
         val r1 = Resonator(f1Hz.toDouble(), 55.0, sampleRate)

@@ -143,28 +143,27 @@ fun VowelTrapezoidCanvas(
             val innerW = (size.width - pad * 2f).coerceAtLeast(1f)
             val innerH = (size.height - pad * 2f).coerceAtLeast(1f)
 
-            drawTrapezoidGrid(
+            val drawCtx = TrapezoidDrawContext(
                 pad = pad,
                 innerW = innerW,
                 innerH = innerH,
                 gridColor = gridColor,
-                axisColor = onSurfaceVariant,
-                textMeasurer = textMeasurer,
-            )
-
-            drawVowelNodes(
-                vowels = vowels,
-                selectedVowel = selectedVowel,
-                isProbeCustom = isProbeCustom,
-                pad = pad,
-                innerW = innerW,
-                innerH = innerH,
                 primaryColor = primaryColor,
                 secondaryColor = secondaryColor,
                 surfaceBg = surfaceBg,
                 onSurface = onSurface,
-                rippleProgress = ripple.value,
+                axisColor = onSurfaceVariant,
                 textMeasurer = textMeasurer,
+            )
+
+            drawTrapezoidGrid(drawCtx)
+
+            drawVowelNodes(
+                ctx = drawCtx,
+                vowels = vowels,
+                selectedVowel = selectedVowel,
+                isProbeCustom = isProbeCustom,
+                rippleProgress = ripple.value,
             )
 
             if (isProbeCustom) {
@@ -186,14 +185,26 @@ fun VowelTrapezoidCanvas(
     }
 }
 
-private fun DrawScope.drawTrapezoidGrid(
-    pad: Float,
-    innerW: Float,
-    innerH: Float,
-    gridColor: androidx.compose.ui.graphics.Color,
-    axisColor: androidx.compose.ui.graphics.Color,
-    textMeasurer: TextMeasurer,
-) {
+private data class TrapezoidDrawContext(
+    val pad: Float,
+    val innerW: Float,
+    val innerH: Float,
+    val gridColor: androidx.compose.ui.graphics.Color,
+    val primaryColor: androidx.compose.ui.graphics.Color,
+    val secondaryColor: androidx.compose.ui.graphics.Color,
+    val surfaceBg: androidx.compose.ui.graphics.Color,
+    val onSurface: androidx.compose.ui.graphics.Color,
+    val axisColor: androidx.compose.ui.graphics.Color,
+    val textMeasurer: TextMeasurer,
+)
+
+private fun DrawScope.drawTrapezoidGrid(ctx: TrapezoidDrawContext) {
+    val pad = ctx.pad
+    val innerW = ctx.innerW
+    val innerH = ctx.innerH
+    val gridColor = ctx.gridColor
+    val axisColor = ctx.axisColor
+    val textMeasurer = ctx.textMeasurer
     val topLeft = Offset(pad + AcousticMapper.leftEdgeXAtY(0f) * innerW, pad)
     val topRight = Offset(pad + AcousticMapper.rightEdgeXAtY(0f) * innerW, pad)
     val bottomRight = Offset(pad + AcousticMapper.rightEdgeXAtY(1f) * innerW, pad + innerH)
@@ -239,19 +250,20 @@ private fun DrawScope.drawTrapezoidGrid(
 }
 
 private fun DrawScope.drawVowelNodes(
+    ctx: TrapezoidDrawContext,
     vowels: List<IpaVowel>,
     selectedVowel: IpaVowel,
     isProbeCustom: Boolean,
-    pad: Float,
-    innerW: Float,
-    innerH: Float,
-    primaryColor: androidx.compose.ui.graphics.Color,
-    secondaryColor: androidx.compose.ui.graphics.Color,
-    surfaceBg: androidx.compose.ui.graphics.Color,
-    onSurface: androidx.compose.ui.graphics.Color,
     rippleProgress: Float,
-    textMeasurer: TextMeasurer,
 ) {
+    val pad = ctx.pad
+    val innerW = ctx.innerW
+    val innerH = ctx.innerH
+    val primaryColor = ctx.primaryColor
+    val secondaryColor = ctx.secondaryColor
+    val surfaceBg = ctx.surfaceBg
+    val onSurface = ctx.onSurface
+    val textMeasurer = ctx.textMeasurer
     vowels.forEach { vowel ->
         val pt = AcousticMapper.formantsToTrapezoid(vowel.f1Hz, vowel.f2Hz)
         val cx = pad + pt.x * innerW

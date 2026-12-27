@@ -49,6 +49,7 @@ import com.northfield.formantdeck.domain.PhoneticCatalog
 import com.northfield.formantdeck.ui.FormantDeckUiState
 import com.northfield.formantdeck.ui.components.ShadowingWaveformCanvas
 import com.northfield.formantdeck.ui.theme.tabular
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -166,7 +167,7 @@ private fun LoopControlsCard(
                     style = MaterialTheme.typography.labelLarge.tabular(),
                 )
                 Text(
-                    text = "Speed ${String.format("%.1f", speed)}×",
+                    text = "Speed ${String.format(Locale.US, "%.1f", speed)}×",
                     style = MaterialTheme.typography.labelLarge.tabular(),
                     color = MaterialTheme.colorScheme.primary,
                 )
