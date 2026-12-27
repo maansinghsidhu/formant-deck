@@ -151,7 +151,7 @@ class MainActivity : ComponentActivity() {
         runCatching {
             val uri = FileProvider.getUriForFile(
                 this,
-                "${packageName}.fileprovider",
+                "$packageName.fileprovider",
                 file,
             )
             val intent = Intent(Intent.ACTION_SEND).apply {

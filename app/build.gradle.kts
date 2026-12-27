@@ -134,8 +134,13 @@ detekt {
 spotless {
     val ktlintOverrides = mapOf(
         "max_line_length" to "120",
+        "ktlint_code_style" to "android_studio",
         "ktlint_standard_function-naming" to "disabled",
         "ktlint_standard_no-wildcard-imports" to "disabled",
+        "ktlint_standard_function-expression-body" to "disabled",
+        "ktlint_standard_class-signature" to "disabled",
+        "ktlint_standard_function-signature" to "disabled",
+        "ktlint_standard_multiline-expression-wrapping" to "disabled",
     )
     kotlin {
         target("src/**/*.kt")
