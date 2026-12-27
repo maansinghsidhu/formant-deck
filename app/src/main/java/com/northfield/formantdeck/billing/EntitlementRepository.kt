@@ -318,26 +318,35 @@ class PlayBillingEntitlementRepository(
         productTypeFilter: String?,
         notifyUser: Boolean,
     ) {
-        val relevantPlans = BillingPlanType.entries.filter {
-            productTypeFilter == null || it.productType == productTypeFilter
-        }
-        val validIds = relevantPlans.map { it.productId }.toSet()
+        val validIds = BillingPlanType.entries
+            .filter { productTypeFilter == null || it.productType == productTypeFilter }
+            .map { it.productId }
+            .toSet()
         var foundPurchased = false
         var foundPending = false
-        purchases.filter { it.products.any { pid -> pid in validIds } }.forEach { purchase ->
-            when (purchase.purchaseState) {
-                Purchase.PurchaseState.PURCHASED -> {
-                    if (purchase.isAcknowledged) {
-                        foundPurchased = true
-                    } else {
-                        acknowledge(purchase)
-                    }
-                }
-                Purchase.PurchaseState.PENDING -> {
-                    foundPending = true
-                }
+        for (purchase in purchases) {
+            if (purchase.products.none { it in validIds }) continue
+            if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
+                if (purchase.isAcknowledged) foundPurchased = true else acknowledge(purchase)
+            } else if (purchase.purchaseState == Purchase.PurchaseState.PENDING) {
+                foundPending = true
             }
         }
+        applyPurchaseState(productTypeFilter, foundPurchased, foundPending)
+        if (notifyUser) {
+            if (foundPurchased) {
+                statusMessage.value = "FormantDeck Pro active."
+            } else if (foundPending) {
+                statusMessage.value = "Purchase pending Play confirmation."
+            }
+        }
+    }
+
+    private fun applyPurchaseState(
+        productTypeFilter: String?,
+        foundPurchased: Boolean,
+        foundPending: Boolean,
+    ) {
         when (productTypeFilter) {
             ProductType.SUBS -> {
                 subsPurchased.value = foundPurchased
@@ -355,11 +364,6 @@ class PlayBillingEntitlementRepository(
                     pendingInapp.value = true
                 }
             }
-        }
-        if (foundPurchased && notifyUser) {
-            statusMessage.value = "FormantDeck Pro active."
-        } else if (foundPending && notifyUser) {
-            statusMessage.value = "Purchase pending Play confirmation."
         }
     }
 
