@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">FormantDeck</string>
     <string name="brand_name">FormantDeck</string>
@@ -62,4 +62,4 @@
     <string name="shortcut_atlas_long">IPA-Vokaltrapez öffnen</string>
     <string name="shortcut_shadow_short">Shadow-Deck</string>
     <string name="shortcut_shadow_long">Aussprache-Rekorder öffnen</string>
-</resources>
+<string name="pro_pill_active">PRO</string><string name="pro_pill_upgrade">Pro werden</string><string name="custom_formant_probe">Benutzerdefinierte Formant-Sonde (~/%1/)</string><string name="consonant_voiced">Stimmhaft</string><string name="consonant_voiceless">Stimmlos</string><string name="consonant_center_bw">Zentrumsenergie %1 Hz  •  Bandbreite %2 Hz</string><string name="action_hear_ipa">%1 anhören</string><string name="drill_feedback_correct">Richtig: %1 (%2)</string><string name="drill_feedback_target">Ziel war %1 (%2)</string><string name="label_language_family">Sprachfamilie</string><string name="label_contrast">Kontrastbezeichnung</string><string name="label_word_a">Wort A</string><string name="label_ipa_a">IPA A (z. B. /iː/)</string><string name="label_word_b">Wort B</string><string name="label_ipa_b">IPA B (z. B. /ɪ/)</string><string name="action_save">Speichern</string><string name="action_cancel">Abbrechen</string><string name="badge_best_value">BESTES ANGEBOT</string><string name="cloud_signed_in_as">Angemeldet als %1</string><string name="label_paste_anki_json">FormantDeck Anki-JSON einfügen</string><string name="ab_loop_range">AB-Schleife %1–%2</string><string name="playback_speed_fmt">Geschwindigkeit %1×</string><string name="coach_gemini_title">Gemini 2.5 Flash Coach</string><string name="coach_offline_title">Offline-Akustikcoach</string><string name="action_delete_take">Aufnahme löschen</string><string name="taken_formants_est">Schätz. F1 %1 Hz / F2 %2 Hz</string><string name="a11y_loop_start">Schleifenstart Punkt A</string><string name="a11y_loop_end">Schleifenende Punkt B</string></resources>

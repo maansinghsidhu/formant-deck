@@ -62,4 +62,33 @@
     <string name="shortcut_atlas_long">Open IPA Vowel Trapezoid</string>
     <string name="shortcut_shadow_short">Shadow Deck</string>
     <string name="shortcut_shadow_long">Open Pronunciation Shadowing Recorder</string>
+
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">Go Pro</string>
+    <string name="custom_formant_probe">Custom Formant Probe (~/%1$s/)</string>
+    <string name="consonant_voiced">Voiced</string>
+    <string name="consonant_voiceless">Voiceless</string>
+    <string name="consonant_center_bw">Center Energy %1$d Hz  •  BW %2$d Hz</string>
+    <string name="action_hear_ipa">Hear %1$s</string>
+    <string name="drill_feedback_correct">Correct: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">Target was %1$s (%2$s)</string>
+    <string name="label_language_family">Language Family</string>
+    <string name="label_contrast">Contrast Label</string>
+    <string name="label_word_a">Word A</string>
+    <string name="label_ipa_a">IPA A (e.g. /iː/)</string>
+    <string name="label_word_b">Word B</string>
+    <string name="label_ipa_b">IPA B (e.g. /ɪ/)</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="badge_best_value">BEST VALUE</string>
+    <string name="cloud_signed_in_as">Signed in as %1$s</string>
+    <string name="label_paste_anki_json">Paste FormantDeck Anki JSON</string>
+    <string name="ab_loop_range">AB Loop %1$s–%2$s</string>
+    <string name="playback_speed_fmt">Speed %1$s×</string>
+    <string name="coach_gemini_title">Gemini 2.5 Flash Coach</string>
+    <string name="coach_offline_title">Offline Acoustic Coach</string>
+    <string name="action_delete_take">Delete take</string>
+    <string name="taken_formants_est">Est. F1 %1$d Hz / F2 %2$d Hz</string>
+    <string name="a11y_loop_start">Loop start A point</string>
+    <string name="a11y_loop_end">Loop end B point</string>
 </resources>

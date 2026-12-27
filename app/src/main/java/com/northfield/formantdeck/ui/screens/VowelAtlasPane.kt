@@ -169,7 +169,7 @@ private fun VowelInspectorCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = if (isProbeCustom) {
-                            "Custom Formant Probe (~/${vowel.symbol}/)"
+                            stringResource(R.string.custom_formant_probe, vowel.symbol)
                         } else {
                             "/${vowel.symbol}/  •  ${vowel.exampleWord}"
                         },
@@ -314,13 +314,20 @@ private fun ConsonantInspectorCard(
                 text = "/${consonant.symbol}/  •  ${consonant.exampleWord} (${consonant.exampleIpa})",
                 style = MaterialTheme.typography.headlineSmall,
             )
+            val voicingLabel = stringResource(
+                if (consonant.voiced) R.string.consonant_voiced else R.string.consonant_voiceless,
+            )
             Text(
-                text = "${consonant.place} ${consonant.manner} • ${if (consonant.voiced) "Voiced" else "Voiceless"}",
+                text = "${consonant.place} ${consonant.manner} • $voicingLabel",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "Center Energy ${consonant.centerFreqHz} Hz  •  BW ${consonant.bandwidthHz} Hz",
+                text = stringResource(
+                    R.string.consonant_center_bw,
+                    consonant.centerFreqHz,
+                    consonant.bandwidthHz,
+                ),
                 style = MaterialTheme.typography.labelMedium.tabular(),
                 color = MaterialTheme.colorScheme.primary,
             )

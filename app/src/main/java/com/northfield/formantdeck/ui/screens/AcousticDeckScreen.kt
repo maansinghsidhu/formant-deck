@@ -266,7 +266,9 @@ private fun EditorialStudioHeader(
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
-                        text = if (isPro) "PRO" else "Go Pro",
+                        text = stringResource(
+                            if (isPro) R.string.pro_pill_active else R.string.pro_pill_upgrade,
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = if (isPro) {

@@ -62,4 +62,33 @@
     <string name="shortcut_atlas_long">आईपीए स्वर ट्रेपेज़ॉइड खोलें</string>
     <string name="shortcut_shadow_short">शैडो डेक</string>
     <string name="shortcut_shadow_long">उच्चारण शैडोइंग रिकॉर्डर खोलें</string>
+
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">Pro लें</string>
+    <string name="custom_formant_probe">कस्टम फॉर्मेंट जांच (~/%1$s/)</string>
+    <string name="consonant_voiced">सघोष</string>
+    <string name="consonant_voiceless">अघोष</string>
+    <string name="consonant_center_bw">केंद्र ऊर्जा %1$d Hz  •  बैंडविड्थ %2$d Hz</string>
+    <string name="action_hear_ipa">%1$s सुनें</string>
+    <string name="drill_feedback_correct">सही: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">सही उत्तर %1$s (%2$s) था</string>
+    <string name="label_language_family">भाषा परिवार</string>
+    <string name="label_contrast">विरोधाभास लेबल</string>
+    <string name="label_word_a">शब्द A</string>
+    <string name="label_ipa_a">IPA A (उदा. /iː/)</string>
+    <string name="label_word_b">शब्द B</string>
+    <string name="label_ipa_b">IPA B (उदा. /ɪ/)</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="badge_best_value">सर्वोत्तम मूल्य</string>
+    <string name="cloud_signed_in_as">%1$s के रूप में साइन इन</string>
+    <string name="label_paste_anki_json">FormantDeck Anki JSON पेस्ट करें</string>
+    <string name="ab_loop_range">AB लूप %1$s–%2$s</string>
+    <string name="playback_speed_fmt">गति %1$s×</string>
+    <string name="coach_gemini_title">Gemini 2.5 Flash कोच</string>
+    <string name="coach_offline_title">ऑफ़लाइन ध्वनिक कोच</string>
+    <string name="action_delete_take">रिकॉर्डिंग हटाएं</string>
+    <string name="taken_formants_est">अनुमानित F1 %1$d Hz / F2 %2$d Hz</string>
+    <string name="a11y_loop_start">लूप प्रारंभ बिंदु A</string>
+    <string name="a11y_loop_end">लूप समाप्ति बिंदु B</string>
 </resources>

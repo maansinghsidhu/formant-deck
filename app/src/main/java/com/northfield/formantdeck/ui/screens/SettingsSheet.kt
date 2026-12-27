@@ -142,7 +142,7 @@ fun SettingsSheet(
             OutlinedTextField(
                 value = importJsonInput,
                 onValueChange = { importJsonInput = it },
-                label = { Text("Paste FormantDeck Anki JSON") },
+                label = { Text(stringResource(R.string.label_paste_anki_json)) },
                 maxLines = 4,
                 modifier = Modifier
                     .fillMaxWidth()

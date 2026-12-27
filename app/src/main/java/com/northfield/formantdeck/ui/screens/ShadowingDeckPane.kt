@@ -170,11 +170,14 @@ private fun LoopControlsCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "AB Loop $startPct%–$endPct%",
+                    text = stringResource(R.string.ab_loop_range, "$startPct%", "$endPct%"),
                     style = MaterialTheme.typography.labelLarge.tabular(),
                 )
                 Text(
-                    text = "Speed ${String.format(Locale.US, "%.1f", speed)}×",
+                    text = stringResource(
+                        R.string.playback_speed_fmt,
+                        String.format(Locale.US, "%.1f", speed),
+                    ),
                     style = MaterialTheme.typography.labelLarge.tabular(),
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -200,13 +203,15 @@ private fun LoopControlsCard(
                 }
             }
 
+            val loopStartDesc = stringResource(R.string.a11y_loop_start)
+            val loopEndDesc = stringResource(R.string.a11y_loop_end)
             Slider(
                 value = state.loopStartFraction,
                 onValueChange = { onUpdateLoopBounds(it, state.loopEndFraction) },
                 valueRange = 0f..0.75f,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .semantics { contentDescription = "Loop start A point" },
+                    .semantics { contentDescription = loopStartDesc },
             )
             Slider(
                 value = state.loopEndFraction,
@@ -214,7 +219,7 @@ private fun LoopControlsCard(
                 valueRange = 0.25f..1f,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .semantics { contentDescription = "Loop end B point" },
+                    .semantics { contentDescription = loopEndDesc },
             )
 
             Row(
@@ -312,7 +317,9 @@ private fun AiEvaluationCard(eval: ArticulatoryEvaluation) {
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = if (eval.isCloudAi) "Gemini 2.5 Flash Coach" else "Offline Acoustic Coach",
+                    text = stringResource(
+                        if (eval.isCloudAi) R.string.coach_gemini_title else R.string.coach_offline_title,
+                    ),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -417,7 +424,11 @@ private fun SavedTakeRow(
                     style = MaterialTheme.typography.titleSmall,
                 )
                 Text(
-                    text = "Est. F1 ${take.estimatedF1Hz} Hz / F2 ${take.estimatedF2Hz} Hz",
+                    text = stringResource(
+                        R.string.taken_formants_est,
+                        take.estimatedF1Hz,
+                        take.estimatedF2Hz,
+                    ),
                     style = MaterialTheme.typography.bodySmall.tabular(),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -425,7 +436,7 @@ private fun SavedTakeRow(
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Rounded.Delete,
-                    contentDescription = "Delete take",
+                    contentDescription = stringResource(R.string.action_delete_take),
                 )
             }
         }

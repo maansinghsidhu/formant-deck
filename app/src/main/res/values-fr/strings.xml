@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">FormantDeck</string>
     <string name="brand_name">FormantDeck</string>
@@ -62,4 +62,4 @@
     <string name="shortcut_atlas_long">Ouvrir le trapèze vocalique IPA</string>
     <string name="shortcut_shadow_short">Deck shadowing</string>
     <string name="shortcut_shadow_long">Ouvrir l\'enregistreur de prononciation</string>
-</resources>
+<string name="pro_pill_active">PRO</string><string name="pro_pill_upgrade">Passer Pro</string><string name="custom_formant_probe">Sonde de formant personnalisée (~/%1/)</string><string name="consonant_voiced">Voisée</string><string name="consonant_voiceless">Sourde</string><string name="consonant_center_bw">Énergie centrale %1 Hz  •  Largeur %2 Hz</string><string name="action_hear_ipa">Écouter %1</string><string name="drill_feedback_correct">Correct : %1 (%2)</string><string name="drill_feedback_target">La cible était %1 (%2)</string><string name="label_language_family">Famille de langues</string><string name="label_contrast">Étiquette de contraste</string><string name="label_word_a">Mot A</string><string name="label_ipa_a">API A (ex. /iː/)</string><string name="label_word_b">Mot B</string><string name="label_ipa_b">API B (ex. /ɪ/)</string><string name="action_save">Enregistrer</string><string name="action_cancel">Annuler</string><string name="badge_best_value">MEILLEUR CHOIX</string><string name="cloud_signed_in_as">Connecté en tant que %1</string><string name="label_paste_anki_json">Coller le JSON Anki FormantDeck</string><string name="ab_loop_range">Boucle AB %1–%2</string><string name="playback_speed_fmt">Vitesse %1×</string><string name="coach_gemini_title">Coach Gemini 2.5 Flash</string><string name="coach_offline_title">Coach acoustique hors-ligne</string><string name="action_delete_take">Supprimer la prise</string><string name="taken_formants_est">F1 est. %1 Hz / F2 est. %2 Hz</string><string name="a11y_loop_start">Point de début de boucle A</string><string name="a11y_loop_end">Point de fin de boucle B</string></resources>

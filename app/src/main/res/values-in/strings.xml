@@ -62,4 +62,33 @@
     <string name="shortcut_atlas_long">Buka Trapesium Vokal IPA</string>
     <string name="shortcut_shadow_short">Dek Shadow</string>
     <string name="shortcut_shadow_long">Buka Perekam Shadowing Pengucapan</string>
+
+    <string name="pro_pill_active">PRO</string>
+    <string name="pro_pill_upgrade">Jadi Pro</string>
+    <string name="custom_formant_probe">Penyelidik Forman Kustom (~/%1$s/)</string>
+    <string name="consonant_voiced">Bersuara</string>
+    <string name="consonant_voiceless">Tak Bersuara</string>
+    <string name="consonant_center_bw">Energi Pusat %1$d Hz  •  Lebar Pita %2$d Hz</string>
+    <string name="action_hear_ipa">Dengar %1$s</string>
+    <string name="drill_feedback_correct">Benar: %1$s (%2$s)</string>
+    <string name="drill_feedback_target">Target adalah %1$s (%2$s)</string>
+    <string name="label_language_family">Rumpun Bahasa</string>
+    <string name="label_contrast">Label Kontras</string>
+    <string name="label_word_a">Kata A</string>
+    <string name="label_ipa_a">IPA A (mis. /iː/)</string>
+    <string name="label_word_b">Kata B</string>
+    <string name="label_ipa_b">IPA B (mis. /ɪ/)</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="badge_best_value">NILAI TERBAIK</string>
+    <string name="cloud_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="label_paste_anki_json">Tempel JSON Anki FormantDeck</string>
+    <string name="ab_loop_range">Loop AB %1$s–%2$s</string>
+    <string name="playback_speed_fmt">Kecepatan %1$s×</string>
+    <string name="coach_gemini_title">Pelatih Gemini 2.5 Flash</string>
+    <string name="coach_offline_title">Pelatih Akustik Offline</string>
+    <string name="action_delete_take">Hapus rekaman</string>
+    <string name="taken_formants_est">Est. F1 %1$d Hz / F2 %2$d Hz</string>
+    <string name="a11y_loop_start">Titik awal loop A</string>
+    <string name="a11y_loop_end">Titik akhir loop B</string>
 </resources>

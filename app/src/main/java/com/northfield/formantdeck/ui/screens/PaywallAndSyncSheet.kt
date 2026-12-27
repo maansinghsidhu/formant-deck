@@ -212,7 +212,7 @@ private fun BillingOfferCard(
                             color = MaterialTheme.colorScheme.primary,
                         ) {
                             Text(
-                                text = "BEST VALUE",
+                                text = stringResource(R.string.badge_best_value),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -251,7 +251,7 @@ private fun CloudSyncSection(
             style = MaterialTheme.typography.titleMedium,
         )
         Text(
-            text = sync.signedInEmail?.let { "Signed in as $it" }
+            text = sync.signedInEmail?.let { stringResource(R.string.cloud_signed_in_as, it) }
                 ?: sync.statusMessage
                 ?: stringResource(R.string.cloud_sync_optional_desc),
             style = MaterialTheme.typography.bodySmall,
